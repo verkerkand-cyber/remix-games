@@ -1,5 +1,5 @@
 /* NEXT-SW-1 · Remix NEXT offline cache (scope /remix-games/next/). Built by build.py — the version below changes on every new build. */
-const C='rnx-5b7cf10d82';
+const C='rnx-b0095d6153';
 const URLS=["./", "games.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "hole-munch/", "crowd-rush/", "card-clash/"];
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>Promise.all(URLS.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{}))))); });
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('rnx-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
