@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remix Arcade · Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Remix Arcade games app and website.">
+<!-- PRIVACY-1 · Remix Arcade privacy policy · 21 Nov 2026 -->
+<style>
+:root{--bg:#14061f;--card:#1f0d30;--text:#f2ecff;--muted:#bfb3d6;--accent:#ffd23f;--link:#7fe9ff;--line:#3a2552}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f6f3fb;--card:#ffffff;--text:#1d1430;--muted:#5b5070;--accent:#8a5a00;--link:#5a2bb5;--line:#e2daf0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:19px;margin:30px 0 8px;color:var(--accent)}
+p,li{color:var(--text)}
+.muted{color:var(--muted);font-size:14px}
+a{color:var(--link)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Remix Arcade — Privacy Policy</h1>
+<p class="muted">Last updated: 21 November 2026 · Applies to the Remix Arcade Android app and the website verkerkand-cyber.github.io/remix-games/</p>
+
+<div class="card">
+<b>The short version:</b> you can play every game without an account and without giving us any personal information. Your progress and earned gold stay on your phone. We only receive personal details if <i>you</i> choose to give them (an email address to sign in, or a contact form after finishing a game). We do not show ads, we do not sell data, and we do not use tracking or advertising SDKs.
+</div>
+
+<h2>Who we are</h2>
+<p>Remix Arcade is made by an independent developer publishing as <b>AppStream</b> (“we”, “us”). Contact: <a href="mailto:appstreamsupportav@gmail.com">appstreamsupportav@gmail.com</a>.</p>
+
+<h2>What stays on your phone only</h2>
+<p>Game progress, save slots, high scores, settings, abilities and the gold you earn by playing are stored in your phone's local app storage. They are not sent to us. If you uninstall the app or clear its data, they are gone.</p>
+
+<h2>What we receive, and why</h2>
+<table>
+<tr><th>Data</th><th>When</th><th>Why</th></tr>
+<tr><td>Anonymous visit count: the page or game name, the date, and a random number created on your phone</td><td>Once per game page per session</td><td>To count how many different players use each game per day. The random number is not linked to your name, email or device identifiers.</td></tr>
+<tr><td>Nickname (e.g. “NEONFOX”), the game you are in, and whether you are playing</td><td>Only if you use <b>Play with a friend</b>, multiplayer or <b>Who's online</b></td><td>So other players can see and invite you. Nicknames are shown live to other online players and are not stored in a database. Please do not use your real name.</td></tr>
+<tr><td>Email address</td><td>Only if you choose to sign in with an email code (website gold purchases)</td><td>To create your account and keep gold you bought on the website safe. The email contains a one-time 6-digit code.</td></tr>
+<tr><td>Finish record: game, difficulty, score, stage times, a claim code and your browser/app version</td><td>Only when you clear every stage of a game</td><td>To confirm the finish and spot cheating.</td></tr>
+<tr><td>Name, cell number and/or email address</td><td>Only if you fill in the optional contact form after finishing a game and tick the consent box</td><td>To send you a congratulations message by WhatsApp or email. You can tap <b>No thanks</b> instead.</td></tr>
+</table>
+<p>We do <b>not</b> collect your location, contacts, photos, microphone, advertising ID or device ID.</p>
+
+<h2>Playing with a friend (multiplayer)</h2>
+<p>When you play together, your phone may connect directly to your friend's phone (WebRTC). To set up that direct link, the two phones exchange network addresses (IP addresses), helped by Google's public STUN servers. If a direct link is not possible, game moves are relayed through our Supabase server. There is no text or voice chat — other players only see your nickname.</p>
+
+<h2>Services we use</h2>
+<ul>
+<li><b>Supabase</b> (database, sign-in and real-time multiplayer) — servers in London, UK (eu-west-2).</li>
+<li><b>Brevo</b> — sends the one-time sign-in code emails.</li>
+<li><b>ntfy.sh</b> — sends the developer a phone alert when someone finishes a game. The alert contains only the game, difficulty, score, run time and claim code — never your name, number or email.</li>
+<li><b>Google Fonts</b> — loads the game font; Google receives a normal web request (IP address) when the font is downloaded.</li>
+<li><b>Payhip / Paystack</b> — on the <i>website only</i>, gold can be bought through these shops. The Android app from Google Play does not sell anything and does not open these shops. We never see your card details.</li>
+</ul>
+<p>These providers only process data to provide their service to us. We do not sell or rent your data, and we do not share it with advertisers or data brokers.</p>
+
+<h2>Security</h2>
+<p>All data is sent over encrypted connections (HTTPS/TLS). Database tables are locked so that players cannot read other players' data; contact-form details can only be read by the developer.</p>
+
+<h2>How long we keep data</h2>
+<ul>
+<li>Visit counts: kept as daily totals; the random numbers are only used to count unique players.</li>
+<li>Account email and bought-gold balance: until you delete your account.</li>
+<li>Finish records and contact-form details: up to 12 months, then deleted.</li>
+</ul>
+
+<h2>Delete your data</h2>
+<p>Signed-in players can delete their account in the app (gold / account area → <b>Delete my account</b>) or on this page: <a href="delete-account.html">verkerkand-cyber.github.io/remix-games/delete-account.html</a>. This removes your email login and bought-gold balance. To delete a contact-form entry or anything else, email <a href="mailto:appstreamsupportav@gmail.com">appstreamsupportav@gmail.com</a> with your claim code or the email/number you used; we reply within 30 days. To remove data on your phone, clear the app's storage or uninstall it.</p>
+
+<h2>Children</h2>
+<p>Remix Arcade is intended for players aged 13 and over and is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has given us personal details, email us and we will delete them.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live (for example South Africa's POPIA or the EU/UK GDPR) you can ask to see, correct or delete your personal information, or object to how we use it. Email <a href="mailto:appstreamsupportav@gmail.com">appstreamsupportav@gmail.com</a>. You may also complain to your local data protection authority (in South Africa: the Information Regulator).</p>
+
+<h2>Changes</h2>
+<p>If we change this policy we will update the date at the top of this page. Big changes will also be mentioned in the app.</p>
+</main>
+</body>
+</html>

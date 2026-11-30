@@ -1,4 +1,4 @@
-/* REMIX LOBBY-5 · FRIEND-1 · STATS-2 — "play with a friend" (invite link / code), optional who's online, privacy-safe visit counter.
+/* REMIX LOBBY-5 · FRIEND-1 · STATS-2 · PLAY-1 — "play with a friend" (invite link / code), optional who's online, privacy-safe visit counter.
    Shared by the games page and every game (loaded from the site root). No personal data: nicknames only, no ids/IPs/emails stored. */
 (function(){ /* STATS-1: +1 visit per page per browser tab (reloads in the same tab don't count again). Only day + page + number are stored. */
   try{
@@ -214,3 +214,7 @@
   }
   var busy=false; new MutationObserver(function(){ if(busy) return; busy=true; try{ fix(); }finally{ setTimeout(function(){ busy=false; },0); } }).observe(document.documentElement,{childList:true,subtree:true,characterData:true}); fix(); setInterval(fix,600);
 })();
+
+/* PLAY-1 (21 Nov 2026): Google Play app — the page's PLAY-1 script sets window.RMX_PLAY; make sure the cash-prize
+   challenge link and install button stay hidden even if the CSS rule is missing. Friend play is free and stays. */
+(function(){ if(!window.RMX_PLAY) return; ['chal','inst','iosTip'].forEach(function(id){ var e=document.getElementById(id); if(e){ e.style.display='none'; e.setAttribute('aria-hidden','true'); } }); })();
