@@ -770,7 +770,7 @@ function drawNibbs(c,x,y){ const o=chomp, bob=Math.sin(t*3)*3, sq=done?Math.max(
 
 </script>
 <script>
-/* ===== REMIX ARCADE SHELL v1.6 · SHELL-LAYOUT-2 · SHELL-LANDSCAPE-1 · SHELL-GOLD-1 · SHELL-LOGIN-1 · SHELL-CONT-1 — shared menus, saves, ability shop, gold coins, HUD, tutorial, input, fx, settings, beginner assist ===== */
+/* ===== REMIX ARCADE SHELL v1.6 · SHELL-LAYOUT-2 · SHELL-LANDSCAPE-1 · SHELL-GOLD-1 · SHELL-LOGIN-1 · SHELL-CONT-1 · SHELL-PLAY-1 — shared menus, saves, ability shop, gold coins, HUD, tutorial, input, fx, settings, beginner assist ===== */
 (function(){
 'use strict';
 const G = window.GAME;
@@ -778,6 +778,25 @@ const $ = s => document.querySelector(s);
 const DIFFS = ['EASY','HARD','EXPERT'];
 const KEY = 'rmx_' + G.id + '_v1';
 const SUPPORT = G.support || 'appstreamsupportav@gmail.com';
+/* ===== SHELL-PLAY-1 (Andrew, 21 Nov 2026): Google Play app mode =====
+   The Play app opens ?src=play (or arrives with an android-app:// referrer). Play mode hides everything that sells gold
+   or opens a payment page (Google Play rule), the DOUBLE UP OR LOSS slots, and the stage-100 contact/claim form.
+   The website stays exactly as before. Remembered in sessionStorage (same tab = the whole app session) and in
+   localStorage 'rmxPlay'='1' — the localStorage flag is ignored in a normal browser tab, because the Play app shares
+   Chrome's storage with the website on the same phone. ?src=web clears it (test switch). */
+const PLAY = (function(){
+  const st=(o,k,v)=>{ try{ const S=window[o]; if(v===undefined) return S.getItem(k); if(v===null) S.removeItem(k); else S.setItem(k,v); }catch(e){} return null; };
+  let q=''; try{ q=new URLSearchParams(location.search).get('src')||''; }catch(e){}
+  if(q==='web'){ st('localStorage','rmxPlay',null); st('sessionStorage','rmxPlay',null); return false; }
+  let ref=''; try{ ref=String(document.referrer||''); }catch(e){}
+  if(q==='play' || ref.indexOf('android-app://')===0){ st('localStorage','rmxPlay','1'); st('sessionStorage','rmxPlay','1'); return true; }
+  if(st('sessionStorage','rmxPlay')==='1') return true;
+  if(st('localStorage','rmxPlay')==='1'){ let tab=false; try{ tab=matchMedia('(display-mode: browser)').matches; }catch(e){} if(!tab){ st('sessionStorage','rmxPlay','1'); return true; } }
+  return false; })();
+const PLAY_NOTE = '🎮 Get more gold by playing: coins pop out when you score, plus a bonus for every stage you clear. Your gold works in every game.';
+if(PLAY){ document.documentElement.classList.add('rmx-play');
+  const css=document.createElement('style'); css.textContent='.rmx-play #btnSlots,.rmx-play .noplay{display:none!important}.abshop .playnote{font-size:12px;opacity:.85;text-align:center;padding:8px;border-radius:10px;background:rgba(255,210,74,.08);border:1px solid #ffd24a44;line-height:1.45}';
+  document.head.appendChild(css); }
 /* ---------- finish alerts (only when a player clears ALL stages of a difficulty) ----------
    FIN.sb / FIN.key = Supabase project URL + public "anon" key. The table only accepts new rows,
    nobody can read it from the game, so cell numbers stay private. FIN.topic = ntfy.sh channel
@@ -1312,9 +1331,9 @@ function abShopHTML(){
     h+=`<div class="abrow"><div class="ic">${a.icon}</div><div class="tx"><b>${a.name}</b>${a.desc||''}<span class="have">YOU HAVE: ${n}</span></div><button data-abbuy="${a.id}" ${totalGold()<p?'disabled':''}>BUY 🪙${p}</button></div>`; });
   G.abilities.filter(a=>a.cd===0).forEach(a=>{
     h+=`<div class="abrow free"><div class="ic">${a.icon}</div><div class="tx"><b>${a.name}</b>Part of the game — always free, never runs out.</div></div>`; });
-  h+=`<div class="cat">GOLD PACKS</div>`;
+  h+=`<div class="cat">${PLAY?'GOLD':'GOLD PACKS'}</div>`;
   h+=goldPackRows();
-  h+=`<p class="note">${GOLD_NOTE}<br>Earn gold free by playing: coins pop out when you score, plus a bonus for every stage you clear. Your gold works in every game.</p></div>`;
+  if(!PLAY) h+=`<p class="note">${GOLD_NOTE}<br>Earn gold free by playing: coins pop out when you score, plus a bonus for every stage you clear. Your gold works in every game.</p></div>`; else h+=`</div>`;
   return h;
 }
 function bindAbShop(refresh){
@@ -1398,7 +1417,8 @@ $('#btnHow').addEventListener('click', ()=>{ SFX.click(); panel('HOW TO PLAY', G
 $('#btnStory').addEventListener('click', ()=>{ SFX.click(); panel('STORY', G.story); });
 $('#btnShop').addEventListener('click', ()=>{ SFX.click(); shopPanel(); });
 $('#btnAbil').addEventListener('click', ()=>{ SFX.click(); abilPanel(); });
-$('#btnSlots').addEventListener('click', ()=>{ SFX.click(); slotsPanel(); });
+if(PLAY){ const sb=$('#btnSlots'); if(sb) sb.remove(); }
+$('#btnSlots') && $('#btnSlots').addEventListener('click', ()=>{ SFX.click(); slotsPanel(); });
 $('#btnSet').addEventListener('click', ()=>{ SFX.click(); settingsModal(null); });
 
 function slotPicker(mode){
@@ -1424,7 +1444,7 @@ function scoresPanel(d){
 }
 function shopPanel(){
   let h = `<p style="margin-bottom:10px">Your gold: <span class="coins">🪙 ${totalGold().toLocaleString()}</span> — collect gold while you play and clear stages. Nothing is ever locked: every level and mode is free. Abilities are in <b>⚡ ABILITIES</b> on the main menu.</p>`;
-  h += `<div class="cat">GOLD PACKS</div><div class="abshop">${goldPackRows()}<p class="note">${GOLD_NOTE}</p></div>`; // SHOP-GOLD-1
+  h += `<div class="cat">${PLAY?'GOLD':'GOLD PACKS'}</div><div class="abshop">${goldPackRows()}${PLAY?'':`<p class="note">${GOLD_NOTE}</p>`}</div>`; // SHOP-GOLD-1 · SHELL-PLAY-1
   const cats = [...new Set(G.shop.map(s=>s.cat))];
   cats.forEach(c=>{
     h += `<div class="cat">${c.toUpperCase()}</div><div class="shop-grid">`;
@@ -1436,9 +1456,9 @@ function shopPanel(){
     });
     h += `</div>`;
   });
-  h += `<div class="cat">PREMIUM PACKS</div><div class="shop-grid">`;
+  if(!PLAY){ h += `<div class="cat">PREMIUM PACKS</div><div class="shop-grid">`;
   (G.premium||[]).forEach(p=>{ h += `<div class="item prem"><div class="sw" style="background:${p.swatch}"></div><b>${p.name}</b><small>${p.desc}</small><button disabled>${p.price} · COMING SOON</button></div>`; });
-  h += `</div><p style="opacity:.6;font-size:12px;margin-top:10px">Premium packs are coming soon.</p>`;
+  h += `</div><p style="opacity:.6;font-size:12px;margin-top:10px">Premium packs are coming soon.</p>`; } // SHELL-PLAY-1: no priced packs in the Play app
   panel('SHOP', h);
   bindGoldPacks(()=>shopPanel());
   document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click', ()=>{ const it=G.shop.find(s=>s.id===b.dataset.buy); if(totalGold()>=it.cost && !P.owned.includes(it.id)){ b.disabled=true; spendGold(it.cost, (ok,msg)=>{ if(ok){ if(!P.owned.includes(it.id)) P.owned.push(it.id); P.equipped[it.cat]=it.id; save(); SFX.pickup(); if(state==='menu') shopPanel(); } else { SFX.bump(); goldNotice(msg, ()=>{ if(state==='menu') shopPanel(); }); } }); } }));
@@ -1455,6 +1475,7 @@ let sTab=0, sBet=10, sPend=0, sSpin=false, sDbl=0, wheelRot=0;
 function sPick(){ let r=Math.random()*SWT; for(let i=0;i<SYM.length;i++){ r-=SW[i]; if(r<0) return i; } return 0; }
 function slotsBack(){ if(sSpin) return; if(sPend>0){ P.coins+=sPend; sPend=0; save(); } toMenu(); }
 function slotsPanel(){
+  if(PLAY){ toMenu(); return; } // SHELL-PLAY-1: no slots in the Play app
   const names=['CLASSIC 3','MEGA 5','LUCKY WHEEL'];
   let m='';
   if(sTab===0) m=`<div class="reels">${[0,1,2].map(i=>`<div class="reel" id="r${i}">${SYM[[5,4,3][i]]}</div>`).join('')}</div>`;
@@ -1604,7 +1625,7 @@ function contOffer(msg){
     <button class="big" id="ctPay" data-a="p" ${can?'':'disabled'}>💰 CONTINUE · ${cost.toLocaleString()} 🪙${can?'':`<small>need ${(cost-tot).toLocaleString()} more</small>`}</button>
     <p class="gnote">${can?`Get ${lv} lives and replay stage ${run.stage} from its start. Your score stays.`:`You have 🪙 ${tot.toLocaleString()}.`}${boughtRead()>0?' Bought gold is used after your free gold.':''}</p>
     <p class="gmsg bad" id="ctMsg">${msg?esc(msg):''}</p>
-    <button class="mid goldbtn" data-a="s">🛒 BUY GOLD</button><button class="mid" data-a="g">GIVE UP</button>`,
+    ${PLAY?(can?'':`<p class="gnote">${PLAY_NOTE}</p>`):'<button class="mid goldbtn" data-a="s">🛒 BUY GOLD</button>'}<button class="mid" data-a="g">GIVE UP</button>`,
     {p:()=>{ const c=contCost(); if(totalGold()<c){ contOffer(); return; }
         state='modal'; modal(`<h2>💰 CONTINUE</h2><p>Paying ${c.toLocaleString()} 🪙…</p>`,{});
         spendGold(c, (ok,m)=>{ if(state!=='modal') return; if(ok) contGo(); else contOffer(m); }); },
@@ -1618,7 +1639,7 @@ function contGo(){
 function victory(coins, bonus){
   const code=claimCode(), fin=finishRecord(code);
   sendFinish(fin);
-  const done=()=>claimForm(fin, ()=>nameEntry('YOU WIN!', `All ${G.stages} stages cleared on ${DIFFS[P.diff]}! +${coins} 🪙${bonus?' · bonus +'+bonus.toLocaleString():''}`, true));
+  const done=()=>(PLAY?playFinish:claimForm)(fin, ()=>nameEntry('YOU WIN!', `All ${G.stages} stages cleared on ${DIFFS[P.diff]}! +${coins} 🪙${bonus?' · bonus +'+bonus.toLocaleString():''}`, true));
   playEnding(done);
 }
 function claimCode(){ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; const r=new Uint32Array(6); (crypto.getRandomValues? crypto.getRandomValues(r) : r.forEach((_,i)=>r[i]=Math.random()*1e9)); r.forEach(v=>c+=A[v%A.length]); return c; }
@@ -1645,8 +1666,13 @@ function sendFinish(fin){
     const pr=['3','4','5'][P.diff], tag=['bronze','silver','gold'][P.diff];
     const hrs=Math.floor(fin.total_secs/3600), mins=Math.floor(fin.total_secs%3600/60);
     fetch('https://ntfy.sh/'+FIN.topic,{method:'POST',headers:{'Title':`${DIFFS[P.diff]} FINISHED - ${G.title}`,'Priority':pr,'Tags':(P.diff===2?'rotating_light,crown':'tada')+','+tag},
-      body:`Someone beat all ${G.stages} stages of ${G.title} on ${DIFFS[P.diff]}!\nClaim code: ${fin.code}\nScore: ${fin.score.toLocaleString()} | Run time: ${hrs}h ${mins}m${fin.suspicious?'\nWARNING: run looks suspicious (very fast or missing stage times)':''}\nTheir name and cell number (if they left it) are in Supabase.`}).catch(()=>{});
+      body:`Someone beat all ${G.stages} stages of ${G.title} on ${DIFFS[P.diff]}!\nClaim code: ${fin.code}\nScore: ${fin.score.toLocaleString()} | Run time: ${hrs}h ${mins}m${fin.suspicious?'\nWARNING: run looks suspicious (very fast or missing stage times)':''}${PLAY?'\n(Play app: no contact form, nothing to claim)':'\nTheir name and cell number (if they left it) are in Supabase.'}`}).catch(()=>{});
   }
+}
+// SHELL-PLAY-1: Play app ending — no claim code, no contact form, no prize wording
+function playFinish(fin, next){
+  state='modal'; const exp=P.diff===2;
+  modal(`<h2>${exp?'👑 LEGEND!':'🎉 YOU FINISHED!'}</h2><p>You beat <b>all ${G.stages} stages</b> of ${esc(G.title)} on <b>${DIFFS[P.diff]}</b>.${exp?' Almost nobody will ever do this.':''}</p><div class="stat">${fin.score.toLocaleString()}</div><p style="font-size:13px">${P.diff<2?`Try ${DIFFS[P.diff+1]} next — a different story is waiting.`:'Thank you for playing!'}</p><button class="big" data-a="n">CONTINUE</button>`, {n:next});
 }
 function claimForm(fin, next){
   state='modal';
@@ -2046,7 +2072,7 @@ function netContinue(){
 }
 function netShopTime(){ if(NET.role!=='host'||!NET.waitPay) return; clearTimeout(NET.contT); NET.contT=setTimeout(()=>{ if(NET.on&&NET.waitPay){ NET.waitPay=false; netSendRel({e:'nover'}); netGameOver(); } },120000); }
 function netContinueShow(){ if(!NET.on||!NET.waitPay) return; const cost=netContCost(), can=totalGold()>=cost;
-  modal(`<h2>OUT OF LIVES!</h2><p>Either player can pay to keep going together.</p><button class="big" data-a="p" ${can?'':'disabled'}>💰 CONTINUE · ${cost.toLocaleString()} 🪙</button><p style="font-size:13px">You have ${totalGold().toLocaleString()} 🪙${can?'':' — not enough'}</p><button class="mid" data-a="s" style="background:linear-gradient(90deg,#ffd23f,#ff9f1c);color:#14061f">🛒 BUY GOLD</button><button class="mid" data-a="g">GIVE UP</button>`,
+  modal(`<h2>OUT OF LIVES!</h2><p>Either player can pay to keep going together.</p><button class="big" data-a="p" ${can?'':'disabled'}>💰 CONTINUE · ${cost.toLocaleString()} 🪙</button><p style="font-size:13px">You have ${totalGold().toLocaleString()} 🪙${can?'':' — not enough'}</p>${PLAY?'':'<button class="mid" data-a="s" style="background:linear-gradient(90deg,#ffd23f,#ff9f1c);color:#14061f">🛒 BUY GOLD</button>'}<button class="mid" data-a="g">GIVE UP</button>`,
     {s:()=>{ if(NET.role==='host') netShopTime(); else netSendRel({e:'nshop'}); goldStore(()=>netContinueShow(),'🛒 BUY GOLD TO CONTINUE'); },
      p:()=>{ if(totalGold()<cost){ netContinueShow(); return; } modal(`<h2>💰 PAYING…</h2>`,{}); spendGold(cost,(ok,m)=>{ if(!NET.on||!NET.waitPay) return; if(!ok){ netContinueShow(); toast(m); return; } updCoins(); if(NET.role==='host') netResume(MP.name); else { netSendRel({e:'npay',name:MP.name}); modal(`<h2>PAID ✔</h2><p>Continuing…</p>`,{}); } }); }, g:()=>{ netSendRel({e:'ngive'}); if(NET.role==='host'){ clearTimeout(NET.contT); NET.waitPay=false; netSendRel({e:'nover'}); netGameOver(); } else modal(`<h2>WAITING…</h2><p>Your partner can still pay to continue.</p>`,{}); }});
 }
@@ -2069,7 +2095,8 @@ const REDEEM_URL = 'https://uuyaoffzgjxxwxlzhwur.supabase.co/functions/v1/redeem
 const GOLD_NOTE = 'Pay by card with Paystack while signed in. Your gold goes straight into your account automatically, so it can never get lost. Questions? WhatsApp Jayden on 066 239 2340.';
 const CHECKOUT_URL = 'https://uuyaoffzgjxxwxlzhwur.supabase.co/functions/v1/create-checkout'; // SHELL-GOLD-4: checkout tied to the signed-in account
 const PAY = { enabled:true,
-  buy(pack){ if(!PAY.enabled){ toast('💳 GOLD PURCHASES OPEN SOON'); SFX.bump(); return; }
+  buy(pack){ if(PLAY){ toast('🎮 GET MORE GOLD BY PLAYING'); SFX.bump(); return; } // SHELL-PLAY-1 safety net
+    if(!PAY.enabled){ toast('💳 GOLD PURCHASES OPEN SOON'); SFX.bump(); return; }
     const fallback = PAY_LINKS[pack.gold] || SHOP_URL; let w=null;
     try { w = window.open('', '_blank'); if(w){ try{ w.opener=null; w.document.title='Opening checkout…'; w.document.body.innerHTML='<p style="font:16px sans-serif;padding:24px">Opening secure Paystack checkout…</p>'; }catch(e){} } } catch(e){}
     const go=(url)=>{ if(w && !w.closed){ try { w.location.href=url; return; } catch(e){} } location.href=url; };
@@ -2082,6 +2109,7 @@ const PAY = { enabled:true,
 let __walletAt=0; function walletOnReturn(){ if(!signedIn() || Date.now()-__walletAt<8000) return; __walletAt=Date.now(); walletRefresh(()=>{ try { goldUI(); } catch(e){} }); }
 window.addEventListener('focus', walletOnReturn); document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) walletOnReturn(); });
 function goldPackRows(){
+  if(PLAY) return `<p class="playnote">${PLAY_NOTE}</p>` + (signedIn() ? acctRow() : ''); // SHELL-PLAY-1: no packs, codes or restore in the Play app
   return GOLD_PACKS.map((g,i)=>`<div class="abrow gold"><div class="ic">💰</div><div class="tx"><b>${g.gold.toLocaleString()} GOLD</b>${i===2?'Best value':'Top up your gold'}</div><button data-gp="${i}">${g.price}</button></div>`).join('')
     + `<button class="gcode" data-gcode="1">🎟️ I HAVE A CODE</button>` + acctRow();
 }
@@ -2094,9 +2122,11 @@ function bindGoldPacks(back){
   document.querySelectorAll('[data-grest]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); SFX.click();
     loginModal('Sign in with the email you used when you bought gold. Your bought gold comes back on this phone.', ok=>restoreDone(back, ok), back); }));
   document.querySelectorAll('[data-gout]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); SFX.click(); signOutModal(back); }));
+  document.querySelectorAll('[data-gdel]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); SFX.click(); deleteAcctModal(back); }));
   if(signedIn()) walletRefresh();
 }
 function goldStore(back, title){
+  if(PLAY){ modal(`<h2>🪙 GOLD</h2><div class="abshop"><div class="bal">🪙 <b class="coins">${totalGold().toLocaleString()}</b> GOLD${boughtNote()}</div>${goldPackRows()}</div><button class="mid" data-a="b">◀ BACK</button>`,{b:back}); bindGoldPacks(()=>goldStore(back,title)); return; }
   modal(`<h2>${title||'🛒 BUY GOLD'}</h2><div class="abshop"><div class="bal">🪙 <b class="coins">${totalGold().toLocaleString()}</b> GOLD${boughtNote()}</div>${goldPackRows()}<p class="note">${GOLD_NOTE}</p></div><button class="mid" data-a="b">◀ BACK</button>`,{b:back});
   bindGoldPacks(()=>goldStore(back,title));
 }
@@ -2162,14 +2192,14 @@ function spendGold(cost, cb){
   sbAuth(sb=>{ tmo(sb.rpc('spend_bought_gold', {p_amount:need}), 15000).then(({data, error})=>{
       if(error){ const m = String(error.message||'');
         if(error.code === 'P0001' || /not enough/i.test(m)){ walletRefresh(()=>end(false, 'Not enough bought gold left in your account.')); return; }
-        if(error.code === '28000' || /signed in|jwt/i.test(m)){ end(false, 'Please sign in again: 🛒 BUY GOLD → 🔄 RESTORE PURCHASES.'); return; }
+        if(error.code === '28000' || /signed in|jwt/i.test(m)){ end(false, PLAY ? 'Your sign-in ran out. Keep playing with the free gold you earn.' : 'Please sign in again: 🛒 BUY GOLD → 🔄 RESTORE PURCHASES.'); return; }
         end(false, error.code ? 'Could not use your bought gold right now. Please try again.' : OFFLINE_MSG); return; }
       boughtWrite(+data || 0); P.coins = Math.max(0, P.coins - free); save(); goldUI(); end(true);
     }, ()=>{ walletRefresh(); end(false, OFFLINE_MSG); }); }, ()=>end(false, OFFLINE_MSG));
 }
 function goldNotice(msg, back){ modal(`<h2>🪙 GOLD</h2><p>${esc(msg)}</p><button class="big" data-a="b">OK</button>`, {b:back||(()=>{})}); }
 function acctRow(){
-  if(signedIn()) return `<div class="acct">🔐 Signed in as <b>${esc(acctMasked())}</b><br><span class="bn">${boughtRead().toLocaleString()}</span> bought gold safe in your account <button class="acctout" data-gout="1">SIGN OUT</button></div>`;
+  if(signedIn()) return `<div class="acct">🔐 Signed in as <b>${esc(acctMasked())}</b><br><span class="bn">${boughtRead().toLocaleString()}</span> bought gold safe in your account <button class="acctout" data-gout="1">SIGN OUT</button><br><button class="acctout acctdel" data-gdel="1">🗑 DELETE MY ACCOUNT</button></div>`;
   return `<button class="gcode grest" data-grest="1">🔄 RESTORE PURCHASES</button><p class="note">Bought gold before? Sign in with the same email to get it back on this phone.</p>`;
 }
 function authErr(e, verify){ const m = String((e && e.message) || e || '').toLowerCase(), st = e && e.status, c = String((e && e.code) || '');
@@ -2230,9 +2260,31 @@ function restoreDone(back, ok){
   modal(`<h2>🔄 PURCHASES RESTORED</h2><p class="gnote">Signed in as <b>${esc(acctMasked())}</b>.</p><div class="stat">🪙 ${b.toLocaleString()}</div><p>bought gold in your account${ok===false?' (last known — could not reach the server just now)':''}</p><p class="gnote">Total gold on this phone: 🪙 ${totalGold().toLocaleString()}</p><button class="big" data-a="b">OK</button>`, {b:back});
 }
 function signOutModal(back){
-  modal(`<h2>SIGN OUT?</h2><p class="gnote">Your bought gold stays safe in your account. Sign in again with the same email any time (🔄 RESTORE PURCHASES) to use it. Free gold you earned stays on this phone.</p><button class="big" data-a="y">SIGN OUT</button><button class="mid" data-a="n">CANCEL</button>`,
+  modal(`<h2>SIGN OUT?</h2><p class="gnote">Your bought gold stays safe in your account. ${PLAY?'':'Sign in again with the same email any time (🔄 RESTORE PURCHASES) to use it. '}Free gold you earned stays on this phone.</p><button class="big" data-a="y">SIGN OUT</button><button class="mid" data-a="n">CANCEL</button>`,
     {y:()=>{ let done=false; const fin=()=>{ if(done) return; done=true; try { localStorage.removeItem(AUTH_KEY); localStorage.removeItem(BOUGHT_KEY); } catch(e){} goldUI(); back(); };
         sbAuth(sb=>{ tmo(sb.auth.signOut({scope:'local'}), 8000).then(fin, fin); }, fin); }, n:back});
+}
+/* SHELL-PLAY-1: 🗑 DELETE MY ACCOUNT (Google Play needs it; works on the website too) — delete-account edge function */
+const DELETE_URL = 'https://uuyaoffzgjxxwxlzhwur.supabase.co/functions/v1/delete-account';
+function deleteAcctModal(back){
+  const b=boughtRead();
+  modal(`<h2>🗑 DELETE ACCOUNT?</h2><p class="gnote">This deletes your sign-in <b>${esc(acctMasked())}</b>${b>0?` and the <b>${b.toLocaleString()} bought gold</b> in it`:''} for good. It cannot be undone.</p><p class="gnote">Free gold you earned stays on this phone.</p><button class="big" id="dlGo" style="background:linear-gradient(90deg,#ff3b5c,#ff7b1c)">YES, DELETE MY ACCOUNT</button><p class="gmsg" id="dlMsg"></p><button class="mid" data-a="n">CANCEL</button>`, {n:back});
+  const go=$('#dlGo'), msg=$('#dlMsg'); let busy=false;
+  const say=(t,ok)=>{ msg.textContent=t; msg.className='gmsg'+(ok?' ok':t?' bad':''); };
+  go.addEventListener('click', e=>{ e.stopPropagation(); if(busy) return;
+    if(!navigator.onLine){ SFX.bump(); say('No connection — check your internet and try again.'); return; }
+    busy=true; go.disabled=true; say('Deleting…');
+    const fail=t=>{ busy=false; go.disabled=false; SFX.bump(); say(t); };
+    sbAuth(sb=>{ tmo(sb.auth.getSession(),15000).then(({data})=>{ const tok=data&&data.session&&data.session.access_token;
+        if(!tok){ fail('Please sign in again first.'); setTimeout(()=>loginModal('Sign in again to delete your account.', ()=>deleteAcctModal(back), back),900); return; }
+        tmo(fetch(DELETE_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':FIN.key,'Authorization':'Bearer '+tok},body:'{}'}),20000)
+          .then(r=>r.json().catch(()=>({ok:false})))
+          .then(j=>{ if(!(j&&j.ok)){ fail((j&&j.msg)||'Could not delete your account right now. Please try again, or email '+SUPPORT+'.'); return; }
+            let done=false; const fin=()=>{ if(done) return; done=true; try { localStorage.removeItem(AUTH_KEY); localStorage.removeItem(BOUGHT_KEY); } catch(_){} goldUI();
+              modal(`<h2>✔ ACCOUNT DELETED</h2><p class="gnote">Your account and bought gold are gone. You can keep playing — free gold you earned is still on this phone.</p><button class="big" data-a="b">OK</button>`, {b:back}); };
+            tmo(sb.auth.signOut({scope:'local'}), 8000).then(fin, fin); }, ()=>fail('No connection — could not delete your account. Try again when you are online.')); },
+      ()=>fail('No connection — check your internet and try again.')); }, ()=>fail('No connection — check your internet and try again.'));
+  });
 }
 if(signedIn()) setTimeout(()=>walletRefresh(), 2500);   // show the latest bought balance (e.g. after buying on another phone)
 
