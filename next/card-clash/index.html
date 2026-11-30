@@ -545,7 +545,7 @@ button,.gn{font-family:'Fredoka','Poppins',system-ui,sans-serif}
       <div class="hs"><span>SCORE</span><b id="hudScore">0</b></div>
       <div class="hs"><span>STAGE</span><b id="hudStage">1</b></div>
       <div class="hs" id="hudLives"></div>
-      <div class="hs coins" id="hudCoinBox">🪙 <b id="hudCoins">0</b></div>
+      <div class="hs coins" id="hudCoinBox">💰 <b id="hudCoins">0</b></div>
       <button id="btnEnd" class="hbtn">END ✕</button>
       <div id="hudRow2"><div id="hudCounter" class="ctr hidden"></div><div id="hudFx"></div></div>
     </div>
@@ -572,7 +572,7 @@ button,.gn{font-family:'Fredoka','Poppins',system-ui,sans-serif}
     <button class="sndbtn" id="sndBtn">🔊</button>
     <div class="menu-card">
       <div class="logo" id="mTitle"></div>
-      <div class="meta"><span>BEST <b id="mBest">—</b></span><span id="nxChip" class="nxchip"></span><span class="coins">🪙 <span id="mCoins">0</span></span></div>
+      <div class="meta"><span>BEST <b id="mBest">—</b></span><span id="nxChip" class="nxchip"></span><span class="coins">💰 <span id="mCoins">0</span></span></div>
       <div class="diff"><button>EASY</button><button>HARD</button><button>EXPERT</button></div>
       <button class="big" id="btnNew">NEW GAME</button>
       <button class="big" id="btnCont" style="background:linear-gradient(90deg,var(--b),var(--a))">CONTINUE</button>
@@ -962,7 +962,7 @@ const COS=[
  {id:'cf_gold',cat:'confetti',name:'Gold Rain',fx:'gold',src:'pf',lv:5},
  {id:'cf_neon',cat:'confetti',name:'Neon Burst',fx:'neon',src:'pp',lv:15}
 ];
-const CATS=[['avatar','🙂 AVATARS'],['coin','🪙 COIN STYLES'],['confetti','🎉 CONFETTI']];
+const CATS=[['avatar','🙂 AVATARS'],['coin','💰 COIN STYLES'],['confetti','🎉 CONFETTI']];
 const cosById=id=>COS.find(c=>c.id===id);
 
 /* ---------- daily reward calendar: 7 days. Missing a day only PAUSES it, it never resets ---------- */
@@ -977,7 +977,7 @@ function level(xp){ return Math.min(PASSN, Math.floor(xp/LVXP)); }
 /* ---------- missions: 3 a day per game, same for everyone on the same day ---------- */
 const MT={
   clear:{n:[2,3,5], t:n=>`Clear ${n} stages`},
-  coins:{n:[80,150,250], t:n=>`Collect ${n} 🪙 while playing`},
+  coins:{n:[80,150,250], t:n=>`Collect ${n} 💰 while playing`},
   time:{n:[4,8,12], t:n=>`Play for ${n} minutes`},
   flaw:{n:[1,2,3], t:n=>`Clear ${n} stage${n>1?'s':''} without losing a life`}
 };
@@ -1024,11 +1024,11 @@ window.NX=NX;
 function giveReward(rw, p){ // p = profile being mutated. Gold goes through the host (shared wallet)
   let txt=[];
   if(rw.item){ if(!p.cos.own.includes(rw.item)){ p.cos.own.push(rw.item); txt.push(cosById(rw.item).name); } else { rw={g:(rw.g||0)+100}; } }
-  if(rw.g){ H.add(rw.g); txt.push('+'+rw.g+' 🪙'); }
+  if(rw.g){ H.add(rw.g); txt.push('+'+rw.g+' 💰'); }
   if(rw.gm){ p.gems+=rw.gm; txt.push('+'+rw.gm+' 💎'); }
   return txt.join(' · ');
 }
-function rwLabel(rw){ if(rw.item){ const c=cosById(rw.item); return prevHTML(c,'sm')+`<span>${esc(c.name)}</span>`; } if(rw.gm) return `<i class="rbig">💎</i><span>${rw.gm} gems</span>`; return `<i class="rbig">🪙</i><span>${rw.g} gold</span>`; }
+function rwLabel(rw){ if(rw.item){ const c=cosById(rw.item); return prevHTML(c,'sm')+`<span>${esc(c.name)}</span>`; } if(rw.gm) return `<i class="rbig">💎</i><span>${rw.gm} gems</span>`; return `<i class="rbig">💰</i><span>${rw.g} gold</span>`; }
 
 /* ---------- overlay UI ---------- */
 let ov=null;
@@ -1119,7 +1119,7 @@ function shell(title, body, pill){
     ['pointerdown','keydown','touchstart'].forEach(t=>ov.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
     ov.addEventListener('click',e=>{ if(e.target===ov) close(); }); }
   const p=load();
-  ov.innerHTML=`<div class="nxc"><div class="nxh"><h2>${title}</h2><span class="pill">🪙 <b class="gold">${H.gold().toLocaleString()}</b> · 💎 ${p.gems}</span><button class="x" data-x="1" aria-label="Close">✕</button></div><div class="nxb">${body}</div></div>`;
+  ov.innerHTML=`<div class="nxc"><div class="nxh"><h2>${title}</h2><span class="pill">💰 <b class="gold">${H.gold().toLocaleString()}</b> · 💎 ${p.gems}</span><button class="x" data-x="1" aria-label="Close">✕</button></div><div class="nxb">${body}</div></div>`;
   ov.classList.remove('hidden'); ov.querySelector('[data-x]').onclick=()=>{ H.sfx('click'); close(); };
   return ov.querySelector('.nxb');
 }
@@ -1146,9 +1146,9 @@ function missions(gid){
     h+=`<div class="chips">${games.map(g=>{ const n=cn(g[0]); return `<button class="chip ${g[0]===gid?'on':''}" data-g="${esc(g[0])}">${esc(g[1])}${n?`<i>${n}</i>`:''}</button>`; }).join('')}</div>`; }
   const s=(p.mis.d===today()&&p.mis.g[gid])||{p:{},c:[]}; const ms=missionsFor(gid);
   h+=`<p class="sm">3 new missions every day for every game. Rewards are free: gold, gems and NEXT PASS XP.</p>`;
-  const IC={clear:'🏁',coins:'🪙',time:'⏱️',flaw:'💖'};
+  const IC={clear:'🏁',coins:'💰',time:'⏱️',flaw:'💖'};
   ms.forEach((m,i)=>{ const v=Math.min(m.n,misProg({p:s.p||{}},m)), ok=v>=m.n, cl=(s.c||[]).includes(i);
-    h+=`<div class="mis ${cl?'cl':ok?'ok':''}"><div class="mi">${IC[m.k]}</div><div class="mt"><b>${esc(m.txt)}</b><div class="bar"><i style="width:${Math.round(v/m.n*100)}%"></i></div><div class="rw">${v} / ${m.n} · Reward: 🪙 ${m.rw.g} · 💎 ${m.rw.gm} · ${m.rw.xp} XP</div></div>${cl?'<button class="gbtn sm ghost" disabled>✔ DONE</button>':ok?`<button class="gbtn sm" data-cl="${i}">CLAIM</button>`:''}</div>`; });
+    h+=`<div class="mis ${cl?'cl':ok?'ok':''}"><div class="mi">${IC[m.k]}</div><div class="mt"><b>${esc(m.txt)}</b><div class="bar"><i style="width:${Math.round(v/m.n*100)}%"></i></div><div class="rw">${v} / ${m.n} · Reward: 💰 ${m.rw.g} · 💎 ${m.rw.gm} · ${m.rw.xp} XP</div></div>${cl?'<button class="gbtn sm ghost" disabled>✔ DONE</button>':ok?`<button class="gbtn sm" data-cl="${i}">CLAIM</button>`:''}</div>`; });
   if(H.gameId) h+=`<p class="sm">Missions for all your games are on the Remix NEXT home page.</p>`;
   const b=shell('🎯 DAILY MISSIONS'+(H.gameId?' · '+esc(H.gameTitle):''), h);
   b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{ H.sfx('click'); missions(x.dataset.g); });
@@ -1158,7 +1158,7 @@ function missions(gid){
 function pass(){
   const p=load(), lv=level(p.xp), into=p.xp-lv*LVXP;
   let h=`<div class="lvl"><div class="lv">${lv}</div><div class="lt"><b>NEXT PASS · SEASON 1</b><div class="bar"><i style="width:${lv>=PASSN?100:Math.round(into/LVXP*100)}%"></i></div><div class="sm">${lv>=PASSN?'MAX LEVEL — amazing!':`${into} / ${LVXP} XP to level ${lv+1}`} · Earn XP: clear stages, missions, daily gift</div></div></div>`;
-  if(!p.prem) h+=`<div class="pbox"><div class="pt"><b>⭐ PREMIUM ROW</b><div class="sm">Unlock with ${PASS_COST.toLocaleString()} 🪙 gold. You get <b>${PASS_BACK.toLocaleString()} gold back</b> as you level up, plus ${PASS.filter(r=>r.p.item).length} exclusive styles. Rewards you already reached unlock straight away. Styles only — never extra stages or power.</div></div><button class="gbtn" id="nxPrem" ${H.gold()<PASS_COST?'disabled':''}>UNLOCK · ${PASS_COST.toLocaleString()} 🪙</button></div>${H.gold()<PASS_COST?`<p class="sm" style="text-align:right">You have ${H.gold().toLocaleString()} 🪙 — keep playing to earn more.</p>`:''}`;
+  if(!p.prem) h+=`<div class="pbox"><div class="pt"><b>⭐ PREMIUM ROW</b><div class="sm">Unlock with ${PASS_COST.toLocaleString()} 💰 gold. You get <b>${PASS_BACK.toLocaleString()} gold back</b> as you level up, plus ${PASS.filter(r=>r.p.item).length} exclusive styles. Rewards you already reached unlock straight away. Styles only — never extra stages or power.</div></div><button class="gbtn" id="nxPrem" ${H.gold()<PASS_COST?'disabled':''}>UNLOCK · ${PASS_COST.toLocaleString()} 💰</button></div>${H.gold()<PASS_COST?`<p class="sm" style="text-align:right">You have ${H.gold().toLocaleString()} 💰 — keep playing to earn more.</p>`:''}`;
   else h+=`<div class="pbox"><div class="pt"><b>⭐ PREMIUM ROW UNLOCKED</b><div class="sm">Thank you! Claim both rows as you level up.</div></div></div>`;
   h+=`<div class="track"><div class="rowlab">LVL</div><div class="rowlab">FREE</div><div class="rowlab">⭐ PREMIUM</div>`;
   PASS.forEach(r=>{ const reached=r.L<=lv, gf=p.pc.f.includes(r.L), gp=p.pc.p.includes(r.L);
@@ -1188,7 +1188,7 @@ function styleShop(cat){
   h+=`<p class="sm">Styles show up in <b>every</b> Remix NEXT game. They only change how things look — never how well you play.</p><div class="grid">`;
   COS.filter(c=>c.cat===cat).forEach(c=>{ const own=p.cos.own.includes(c.id), eq=p.cos.eq[cat]===c.id;
     let btn= eq?'<button class="gbtn sm ghost" disabled>✔ USING</button>' : own?`<button class="gbtn sm cyan" data-eq="${c.id}">USE</button>`
-      : c.src==='gold'?`<button class="gbtn sm" data-buy="${c.id}" ${H.gold()<c.cost?'disabled':''}>🪙 ${c.cost}</button>`
+      : c.src==='gold'?`<button class="gbtn sm" data-buy="${c.id}" ${H.gold()<c.cost?'disabled':''}>💰 ${c.cost}</button>`
       : c.src==='gems'?`<button class="gbtn sm pink" data-buy="${c.id}" ${p.gems<c.cost?'disabled':''}>💎 ${c.cost}</button>`
       : `<button class="gbtn sm ghost" disabled>🔒 LOCKED</button>`;
     h+=`<div class="it ${eq?'eq':''}">${prevHTML(c)}<b>${esc(c.name)}</b><div class="how">${own?'Yours':howGet(c)}</div>${btn}</div>`; });
@@ -1762,7 +1762,7 @@ function tutFinish(){
   if(!run.tutorial) return;
   run.tutorial=false; $('#tut').classList.add('hidden'); P.tutDone=true; save(); SFX.clear();
   if(run.practice){ modal(`<h2>TUTORIAL DONE</h2><p>You're ready. Head back to the menu and start a new game.</p><button class="big" data-a="menu">MAIN MENU</button>`, {menu:toMenu}); return; }
-  modal(`<h2>TUTORIAL COMPLETE</h2><p>Nice work! Now the real game begins.</p><p>Abilities were free in the tutorial. From now on you have <b>1 of each</b>. Collect 🪙 gold while you play and buy more in the 🛒 SHOP.</p><p><b>Stage 1</b> — ${DIFFS[P.diff]}</p><button class="big" data-a="go">START STAGE 1</button>`, {go:()=>{ run.stage=1; run.score=0; run.lives=startLives(); run.extra={}; writeSlot(); beginStage(); }});
+  modal(`<h2>TUTORIAL COMPLETE</h2><p>Nice work! Now the real game begins.</p><p>Abilities were free in the tutorial. From now on you have <b>1 of each</b>. Collect 💰 gold while you play and buy more in the 🛒 SHOP.</p><p><b>Stage 1</b> — ${DIFFS[P.diff]}</p><button class="big" data-a="go">START STAGE 1</button>`, {go:()=>{ run.stage=1; run.score=0; run.lives=startLives(); run.extra={}; writeSlot(); beginStage(); }});
 }
 
 /* ---------- screens ---------- */
@@ -1777,9 +1777,9 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 
 /* ---------- ability shop (menu tab, in-game 🛒 button, after each stage) ---------- */
 function abShopHTML(){
-  let h=`<div class="abshop"><div class="bal">🪙 <b class="coins">${totalGold().toLocaleString()}</b> GOLD${boughtNote()}</div>`;
+  let h=`<div class="abshop"><div class="bal">💰 <b class="coins">${totalGold().toLocaleString()}</b> GOLD${boughtNote()}</div>`;
   BUY.forEach(a=>{ const p=abPrice(a), n=have(a);
-    h+=`<div class="abrow"><div class="ic">${a.icon}</div><div class="tx"><b>${a.name}</b>${a.desc||''}<span class="have">YOU HAVE: ${n}</span></div><button data-abbuy="${a.id}" ${totalGold()<p?'disabled':''}>BUY 🪙${p}</button></div>`; });
+    h+=`<div class="abrow"><div class="ic">${a.icon}</div><div class="tx"><b>${a.name}</b>${a.desc||''}<span class="have">YOU HAVE: ${n}</span></div><button data-abbuy="${a.id}" ${totalGold()<p?'disabled':''}>BUY 💰${p}</button></div>`; });
   G.abilities.filter(a=>a.cd===0).forEach(a=>{
     h+=`<div class="abrow free"><div class="ic">${a.icon}</div><div class="tx"><b>${a.name}</b>Part of the game — always free, never runs out.</div></div>`; });
   h+=`<div class="cat">GOLD PACKS</div>`;
@@ -1794,7 +1794,7 @@ function bindAbShop(refresh){
     b.disabled=true; spendGold(p, (ok,msg)=>{ if(ok){ P.abil[a.id]=have(a)+1; save(); SFX.power(); refresh(); } else { SFX.bump(); goldNotice(msg, refresh); } }); }));
   bindGoldPacks(refresh);
 }
-function abilPanel(){ panel('ABILITIES', `<p style="margin-bottom:10px">You start every new game with <b>1 of each</b> ability. Buy more here with 🪙 gold. What you buy stays with you until you use it.</p>`+abShopHTML()); bindAbShop(abilPanel); }
+function abilPanel(){ panel('ABILITIES', `<p style="margin-bottom:10px">You start every new game with <b>1 of each</b> ability. Buy more here with 💰 gold. What you buy stays with you until you use it.</p>`+abShopHTML()); bindAbShop(abilPanel); }
 // in-stage shop: pauses the game; back returns to where you came from
 function shopModal(back, backLabel){
   modal(`<h2>ABILITY SHOP</h2>${abShopHTML()}<button class="big" data-a="b">${backLabel||'▶ RESUME'}</button>`, {b:back}, true);
@@ -1857,7 +1857,7 @@ function panel(title, html, onBack){
   show('#screen-panel'); $('#pTitle').textContent=title; const st=$('#pBody').scrollTop; $('#pBody').innerHTML=html; $('#pBody').scrollTop=(title===$('#pTitle').dataset.last)?st:0; $('#pTitle').dataset.last=title;
   $('#pBack').onclick = ()=>{ SFX.click(); (onBack||toMenu)(); };
 }
-const HOW_BUTTONS = ()=>`<h3>ABILITIES &amp; GOLD</h3><ul><li>You start every new game with <b>1 of each</b> ability. The number on each button is how many you have left.</li><li>Collect <b>🪙 gold</b> while you play: coins pop out when you score and fly to your gold counter. Clearing a stage gives bonus gold.</li><li>Spend gold in the <b>🛒 SHOP</b> button during a stage (it pauses the game), after each stage, or from <b>⚡ ABILITIES</b> on the main menu.</li>${G.abilities.some(a=>a.cd===0)?'<li>'+G.abilities.filter(a=>a.cd===0).map(a=>a.icon+' '+a.name).join(', ')+' is part of the game and never runs out.</li>':''}</ul><h3>IN-GAME BUTTONS</h3><ul><li><b>Top bar</b> — score, stage, lives, gold, and END (save &amp; exit)</li>${SIDE ? (ACT.length?'<li><b>Action buttons</b> (big, bottom of the screen) — '+ACT.map(i=>G.abilities[i].icon+' '+G.abilities[i].name).join(', ')+'. Hold one down to keep doing it.</li>':'')+'<li><b>Ability column</b> (side of the screen) — abilities, 🛒 SHOP and ❚❚ PAUSE</li><li><b>⚙️ SETTINGS</b> (main menu or pause) — make the buttons bigger or smaller and move them</li>' : '<li><b>Ability bar</b> (just under the top bar) — abilities, 🛒 SHOP and ❚❚ PAUSE</li>'}</ul>`;
+const HOW_BUTTONS = ()=>`<h3>ABILITIES &amp; GOLD</h3><ul><li>You start every new game with <b>1 of each</b> ability. The number on each button is how many you have left.</li><li>Collect <b>💰 gold</b> while you play: coins pop out when you score and fly to your gold counter. Clearing a stage gives bonus gold.</li><li>Spend gold in the <b>🛒 SHOP</b> button during a stage (it pauses the game), after each stage, or from <b>⚡ ABILITIES</b> on the main menu.</li>${G.abilities.some(a=>a.cd===0)?'<li>'+G.abilities.filter(a=>a.cd===0).map(a=>a.icon+' '+a.name).join(', ')+' is part of the game and never runs out.</li>':''}</ul><h3>IN-GAME BUTTONS</h3><ul><li><b>Top bar</b> — score, stage, lives, gold, and END (save &amp; exit)</li>${SIDE ? (ACT.length?'<li><b>Action buttons</b> (big, bottom of the screen) — '+ACT.map(i=>G.abilities[i].icon+' '+G.abilities[i].name).join(', ')+'. Hold one down to keep doing it.</li>':'')+'<li><b>Ability column</b> (side of the screen) — abilities, 🛒 SHOP and ❚❚ PAUSE</li><li><b>⚙️ SETTINGS</b> (main menu or pause) — make the buttons bigger or smaller and move them</li>' : '<li><b>Ability bar</b> (just under the top bar) — abilities, 🛒 SHOP and ❚❚ PAUSE</li>'}</ul>`;
 // ONE save only (no slot screen). NEW GAME starts straight away (asks first if it would wipe a saved game); CONTINUE goes straight back in.
 function savedIdx(){ let b=-1; P.slots.forEach((s,i)=>{ if(s&&(b<0||s.t>P.slots[b].t)) b=i; }); return b; }
 $('#btnNew').addEventListener('click', ()=>{ SFX.click(); const i=savedIdx();
@@ -1897,7 +1897,7 @@ function scoresPanel(d){
 function itemTags(it){ let t=''; if(it.isNew===true) t+='<i class="nxtag new">NEW</i>';
   if(it.until){ const d=new Date(it.until+'T23:59:59'); if(isFinite(d) && d>new Date()) t+=`<i class="nxtag lim">LIMITED · until ${d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}</i>`; } return t; }
 function shopPanel(){
-  let h = `<p style="margin-bottom:10px">Your gold: <span class="coins">🪙 ${totalGold().toLocaleString()}</span> — earn gold by playing. Styles only change how things look: every stage and mode is free and winnable without buying anything. Abilities are in <b>⚡ ABILITIES</b>.</p>`;
+  let h = `<p style="margin-bottom:10px">Your gold: <span class="coins">💰 ${totalGold().toLocaleString()}</span> — earn gold by playing. Styles only change how things look: every stage and mode is free and winnable without buying anything. Abilities are in <b>⚡ ABILITIES</b>.</p>`;
   h += `<button class="mid nxstyle" id="nxStyleBtn">✨ STYLE SHOP · avatars, coin styles, confetti for every game</button>`;
   const cats = [...new Set(G.shop.map(s=>s.cat))];
   cats.forEach(c=>{
@@ -1907,7 +1907,7 @@ function shopPanel(){
       const own=P.owned.includes(it.id), eq=P.equipped[c]===it.id;
       const sw = it.swatch || `linear-gradient(90deg,${(it.colors||['#fff']).join(',')})`;
       h += `<div class="item${eq?' on':''}">${itemTags(it)}<div class="sw">${G.preview?`<canvas class="pvw" data-pv="${esc(it.id)}"></canvas>`:`<div class="swf" style="background:${sw}"></div>`}</div><b>${esc(it.name)}</b><small>${it.desc||''}</small>
-        ${eq?`<button class="eq" disabled>✓ EQUIPPED</button>`: own?`<button data-eq="${it.id}">EQUIP</button>`:`<button class="buy" data-buy="${it.id}" ${totalGold()<it.cost?'disabled style="opacity:.45"':''}>🪙 ${it.cost.toLocaleString()}</button>`}</div>`;
+        ${eq?`<button class="eq" disabled>✓ EQUIPPED</button>`: own?`<button data-eq="${it.id}">EQUIP</button>`:`<button class="buy" data-buy="${it.id}" ${totalGold()<it.cost?'disabled style="opacity:.45"':''}>💰 ${it.cost.toLocaleString()}</button>`}</div>`;
     });
     h += `</div>`;
   });
@@ -1939,12 +1939,12 @@ function slotsPanel(){
              sTab===1? `Match from the left — any 2: x0.4<br>3 / 4 / 5 in a row: 🍒 4/14/55 · 🍋 5/23/90 · 🔔 11/40/180<br>⭐ 18/75/360 · 💎 45/180/1100 · 7️⃣ 90/450/3600` :
              `Spin the wheel: win x0.5 up to x3 your bet, or lose it (✕).`;
   const h=`<div class="slot-wrap slot2"><div class="sl-left">
-    <div class="slot-coins coins">🪙 <span id="slC">${P.coins.toLocaleString()}</span></div>
+    <div class="slot-coins coins">💰 <span id="slC">${P.coins.toLocaleString()}</span></div>
     ${m}
     <div class="slot-msg" id="slMsg">${sPend>0?'':'Good luck!'}</div></div><div class="sl-right">
     <div class="tabs" style="width:100%">${names.map((n,i)=>`<button data-st="${i}" class="${i===sTab?'on':''}">${n}</button>`).join('')}</div>
     <div class="bets">${[10,25,50,100].map(b=>`<button data-bet="${b}" class="${b===sBet?'on':''}">BET ${b}</button>`).join('')}</div>
-    <button class="big casino" id="slSpin" style="width:100%">🎰 SPIN · 🪙${sBet}</button>
+    <button class="big casino" id="slSpin" style="width:100%">🎰 SPIN · 💰${sBet}</button>
     <div class="dbl hidden" id="dbl"><div>WIN <b class="coins" id="dAmt">0</b> — <b>DOUBLE UP OR LOSS?</b></div><div class="coin" id="coinEl">?</div>
       <div class="row" style="width:100%"><button class="mid" id="dH">HEADS (x2)</button><button class="mid" id="dT">TAILS (x2)</button></div><button class="big" id="dC" style="width:100%">COLLECT</button></div>
     <div class="paytable">${pt}</div>
@@ -1980,7 +1980,7 @@ function evalReels(r,els){
 }
 function finishSpin(win,label){
   sSpin=false; const pb=$('#pBack'); if(pb) pb.disabled=false; const sb=$('#slSpin'); if(sb) sb.disabled=false;
-  if(win>0){ sPend=win; sDbl=0; SFX.clear(); sMsg(`${label} YOU WIN ${win} 🪙`,'win'); showDbl(); }
+  if(win>0){ sPend=win; sDbl=0; SFX.clear(); sMsg(`${label} YOU WIN ${win} 💰`,'win'); showDbl(); }
   else { SFX.over(); sMsg('No win this time','lose'); }
 }
 function showDbl(){ const d=$('#dbl'); if(!d) return; d.classList.remove('hidden'); $('#dAmt').textContent=sPend; $('#slSpin').disabled=true;
@@ -1989,10 +1989,10 @@ function dblFlip(pickSide){
   if(sPend<=0) return; const c=$('#coinEl'); c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); $('#dH').disabled=$('#dT').disabled=$('#dC').disabled=true; SFX.power();
   const side=Math.random()<0.5?0:1;
   setTimeout(()=>{ c.textContent=side?'T':'H'; $('#dC').disabled=false;
-    if(side===pickSide){ sPend*=2; sDbl++; SFX.clear(); sMsg(`DOUBLED! ${sPend} 🪙`,'win'); showDbl(); }
+    if(side===pickSide){ sPend*=2; sDbl++; SFX.clear(); sMsg(`DOUBLED! ${sPend} 💰`,'win'); showDbl(); }
     else { sMsg(`LOSS! The coin was ${side?'TAILS':'HEADS'}`,'lose'); SFX.hurt(); sPend=0; $('#dbl').classList.add('hidden'); $('#slSpin').disabled=false; } },900);
 }
-function dblCollect(){ if(sPend<=0) return; P.coins+=sPend; sMsg(`Collected ${sPend} 🪙`,'win'); sPend=0; save(); sCoins(); SFX.pickup(); $('#dbl').classList.add('hidden'); $('#slSpin').disabled=false; }
+function dblCollect(){ if(sPend<=0) return; P.coins+=sPend; sMsg(`Collected ${sPend} 💰`,'win'); sPend=0; save(); sCoins(); SFX.pickup(); $('#dbl').classList.add('hidden'); $('#slSpin').disabled=false; }
 
 /* ---------- game flow ---------- */
 function writeSlot(){ P.slots[run.slot] = {stage:run.stage, score:run.score, lives:run.lives, diff:P.diff, t:Date.now(), extra:run.extra}; save(); }
@@ -2043,7 +2043,7 @@ function stageClear(){
   const bonus = G.stageBonus ? G.stageBonus(API) : 0; if(bonus) run.score += bonus;
   if(run.stage >= G.stages){ victory(coins, bonus); return; }
   run.stage++; writeSlot();
-  const showClear = ()=>{ state='modal'; modal(`<h2>STAGE ${run.stage-1} CLEAR!</h2>${wasBoss?'<p class="coins">🏆 BOSS BEATEN! +50 🪙</p>':''}${bonus?`<p>Stage bonus +${bonus.toLocaleString()}</p>`:''}<div class="stat">${run.score.toLocaleString()}</div><p class="coins">🪙 ${got} collected · +${coins} clear bonus</p>${nxUp}<p style="font-size:13px">Gold: 🪙 ${totalGold().toLocaleString()} · Progress saved ✔</p><button class="big" data-a="n">STAGE ${run.stage} ▶</button><button class="mid abil" data-a="shop">⚡ TOP UP ABILITIES · ${BUY.map(a=>a.icon+have(a)).join(' ')}</button><button class="mid" data-a="m">SAVE &amp; MENU</button>`,
+  const showClear = ()=>{ state='modal'; modal(`<h2>STAGE ${run.stage-1} CLEAR!</h2>${wasBoss?'<p class="coins">🏆 BOSS BEATEN! +50 💰</p>':''}${bonus?`<p>Stage bonus +${bonus.toLocaleString()}</p>`:''}<div class="stat">${run.score.toLocaleString()}</div><p class="coins">💰 ${got} collected · +${coins} clear bonus</p>${nxUp}<p style="font-size:13px">Gold: 💰 ${totalGold().toLocaleString()} · Progress saved ✔</p><button class="big" data-a="n">STAGE ${run.stage} ▶</button><button class="mid abil" data-a="shop">⚡ TOP UP ABILITIES · ${BUY.map(a=>a.icon+have(a)).join(' ')}</button><button class="mid" data-a="m">SAVE &amp; MENU</button>`,
     {n:()=>{ if(G.betweenStages) G.betweenStages(API, beginStage); else beginStage(); }, shop:()=>shopModal(showClear,'◀ BACK'), m:toMenu}); };
   showClear();
 }
@@ -2066,7 +2066,7 @@ function gameOver(){
 }
 function finalOver(){
   state='modal'; const coins = Math.floor(run.score/500), got=run.coinsStage; P.coins += coins; save();
-  nameEntry('GAME OVER', `🪙 ${got} collected this stage · +${coins} score bonus`, false);
+  nameEntry('GAME OVER', `💰 ${got} collected this stage · +${coins} score bonus`, false);
 }
 /* ===== SHELL-CONT-1 (Andrew, 1 Nov 2026): CONTINUE after losing your last life (single player only) =====
    Before the game-over / name screen: 💰 CONTINUE (pay gold: full lives back — +2 on Beginner like a new game — and the
@@ -2078,12 +2078,12 @@ function contOffer(msg){
   state='modal'; releaseHolds(); joy.active=false; joyEl.classList.add('hidden');
   const cost=contCost(), tot=totalGold(), can=tot>=cost, lv=startLives();
   modal(`<h2>OUT OF LIVES!</h2><p>Stage ${run.stage} · ${DIFFS[P.diff]} · Score ${run.score.toLocaleString()}</p>
-    <button class="big" id="ctPay" data-a="p" ${can?'':'disabled'}>💰 CONTINUE · ${cost.toLocaleString()} 🪙${can?'':`<small>need ${(cost-tot).toLocaleString()} more</small>`}</button>
-    <p class="gnote">${can?`Get ${lv} lives and replay stage ${run.stage} from its start. Your score stays.`:`You have 🪙 ${tot.toLocaleString()}.`}${boughtRead()>0?' Bought gold is used after your free gold.':''}</p>
+    <button class="big" id="ctPay" data-a="p" ${can?'':'disabled'}>💰 CONTINUE · ${cost.toLocaleString()} 💰${can?'':`<small>need ${(cost-tot).toLocaleString()} more</small>`}</button>
+    <p class="gnote">${can?`Get ${lv} lives and replay stage ${run.stage} from its start. Your score stays.`:`You have 💰 ${tot.toLocaleString()}.`}${boughtRead()>0?' Bought gold is used after your free gold.':''}</p>
     <p class="gmsg bad" id="ctMsg">${msg?esc(msg):''}</p>
     ${PLAYMODE?'':'<button class="mid goldbtn" data-a="s">🛒 BUY GOLD</button>'}<button class="mid" data-a="g">GIVE UP</button>`,
     {p:()=>{ const c=contCost(); if(totalGold()<c){ contOffer(); return; }
-        state='modal'; modal(`<h2>💰 CONTINUE</h2><p>Paying ${c.toLocaleString()} 🪙…</p>`,{});
+        state='modal'; modal(`<h2>💰 CONTINUE</h2><p>Paying ${c.toLocaleString()} 💰…</p>`,{});
         spendGold(c, (ok,m)=>{ if(state!=='modal') return; if(ok) contGo(); else contOffer(m); }); },
      s:()=>goldStore(()=>contOffer(), '🛒 BUY GOLD TO CONTINUE'),
      g:finalOver});
@@ -2095,7 +2095,7 @@ function contGo(){
 function victory(coins, bonus){
   const code=claimCode(), fin=finishRecord(code);
   sendFinish(fin);
-  const done=()=>claimForm(fin, ()=>nameEntry('YOU WIN!', `All ${G.stages} stages cleared on ${DIFFS[P.diff]}! +${coins} 🪙${bonus?' · bonus +'+bonus.toLocaleString():''}`, true));
+  const done=()=>claimForm(fin, ()=>nameEntry('YOU WIN!', `All ${G.stages} stages cleared on ${DIFFS[P.diff]}! +${coins} 💰${bonus?' · bonus +'+bonus.toLocaleString():''}`, true));
   playEnding(done);
 }
 function claimCode(){ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; const r=new Uint32Array(6); (crypto.getRandomValues? crypto.getRandomValues(r) : r.forEach((_,i)=>r[i]=Math.random()*1e9)); r.forEach(v=>c+=A[v%A.length]); return c; }
@@ -2427,7 +2427,7 @@ function mpEnd(winner,me){
   MP.over=true; state='modal'; flushCoins(); Math.random=mpRealRandom; P.diff=MP.prevDiff; MP.on=false; mpBars(); if(window.RMXL) RMXL.setBusy(false);
   if(me){ P.coins+=50; save(); }
   const t= me?'🏆 YOU WIN!': winner? '🏁 '+esc(winner)+' WINS!' : 'NOBODY WON';
-  modal(`<h2>${t}</h2><p>${me?'+50 🪙 winner bonus':'Better luck next race!'}</p><button class="big" data-a="r">🔁 BACK TO ROOM</button><button class="mid" data-a="l">LEAVE</button>`,{r:()=>{ mpRoom(); }, l:()=>{ mpLeave(); toMenu(); }});
+  modal(`<h2>${t}</h2><p>${me?'+50 💰 winner bonus':'Better luck next race!'}</p><button class="big" data-a="r">🔁 BACK TO ROOM</button><button class="mid" data-a="l">LEAVE</button>`,{r:()=>{ mpRoom(); }, l:()=>{ mpLeave(); toMenu(); }});
 }
 function mpLeave(){ MP.wa=null; try{ const b=document.getElementById('mpWaBtn'); if(b) b.style.display='none'; }catch(e){} try{ if(MP.ch){ MP.ch.untrack(); MP.sb.removeChannel(MP.ch); } }catch(e){} MP.ch=null; if(MP.on){ Math.random=mpRealRandom; P.diff=MP.prevDiff; } MP.on=false; MP.over=true; MP.players={}; mpBars(); if(window.RMXL) RMXL.setBusy(false); }
 (function(){ const nb=$('#btnNew'); if(!nb) return; const b=document.createElement('button'); b.className='big'; b.id='btnMP'; b.textContent='👥 MULTIPLAYER (2–3)'; b.style.background='linear-gradient(90deg,#ff3bd4,#ffd23f)'; nb.textContent='▶ SINGLE PLAYER'; nb.parentNode.insertBefore(b, $('#btnCont').nextSibling); b.addEventListener('click',()=>{ SFX.click(); mpMenu(); }); })();
@@ -2512,7 +2512,7 @@ function netStageEnd(win){
   if(run.stage>G.stages){ if(NET.role==='host'){ P.coop[G.id]=null; save(); } netQuit('🏆 YOU BEAT ALL '+G.stages+' STAGES TOGETHER!'); return; }
   const coins = Math.round((20 + Math.min(run.stage,60)*1.5) * (1 + P.diff*0.5)); P.coins+=coins; save(); updCoins();
   let n=4; clearTimeout(NET.advT);
-  const tick=()=>{ if(!NET.on) return; modal(`<h2>STAGE ${run.stage-1} CLEAR!</h2><p>Great teamwork! +${coins} 🪙 each</p><div class="stat">${run.score.toLocaleString()}</div><p>Stage ${run.stage} starts in <b>${n}</b>…</p><button class="mid" data-a="q">LEAVE (progress saved)</button>`,{q:()=>netQuit()});
+  const tick=()=>{ if(!NET.on) return; modal(`<h2>STAGE ${run.stage-1} CLEAR!</h2><p>Great teamwork! +${coins} 💰 each</p><div class="stat">${run.score.toLocaleString()}</div><p>Stage ${run.stage} starts in <b>${n}</b>…</p><button class="mid" data-a="q">LEAVE (progress saved)</button>`,{q:()=>netQuit()});
     if(n--<=0){ closeModal(); if(NET.role==='host'){ const seed=Math.floor(mpRealRandom()*1e9); netSendRel({e:'nnext',stage:run.stage,seed}); Math.random=mpSeeded(seed); netBegin(); } }
     else NET.advT=setTimeout(tick,1000); };
   tick();
@@ -2525,7 +2525,7 @@ function netContinue(){
 }
 function netShopTime(){ if(NET.role!=='host'||!NET.waitPay) return; clearTimeout(NET.contT); NET.contT=setTimeout(()=>{ if(NET.on&&NET.waitPay){ NET.waitPay=false; netSendRel({e:'nover'}); netGameOver(); } },120000); }
 function netContinueShow(){ if(!NET.on||!NET.waitPay) return; const cost=netContCost(), can=totalGold()>=cost;
-  modal(`<h2>OUT OF LIVES!</h2><p>Either player can pay to keep going together.</p><button class="big" data-a="p" ${can?'':'disabled'}>💰 CONTINUE · ${cost.toLocaleString()} 🪙</button><p style="font-size:13px">You have ${totalGold().toLocaleString()} 🪙${can?'':' — not enough'}</p>${PLAYMODE?'':'<button class="mid" data-a="s" style="background:linear-gradient(90deg,#ffd23f,#ff9f1c);color:#14061f">🛒 BUY GOLD</button>'}<button class="mid" data-a="g">GIVE UP</button>`,
+  modal(`<h2>OUT OF LIVES!</h2><p>Either player can pay to keep going together.</p><button class="big" data-a="p" ${can?'':'disabled'}>💰 CONTINUE · ${cost.toLocaleString()} 💰</button><p style="font-size:13px">You have ${totalGold().toLocaleString()} 💰${can?'':' — not enough'}</p>${PLAYMODE?'':'<button class="mid" data-a="s" style="background:linear-gradient(90deg,#ffd23f,#ff9f1c);color:#14061f">🛒 BUY GOLD</button>'}<button class="mid" data-a="g">GIVE UP</button>`,
     {s:()=>{ if(NET.role==='host') netShopTime(); else netSendRel({e:'nshop'}); goldStore(()=>netContinueShow(),'🛒 BUY GOLD TO CONTINUE'); },
      p:()=>{ if(totalGold()<cost){ netContinueShow(); return; } modal(`<h2>💰 PAYING…</h2>`,{}); spendGold(cost,(ok,m)=>{ if(!NET.on||!NET.waitPay) return; if(!ok){ netContinueShow(); toast(m); return; } updCoins(); if(NET.role==='host') netResume(MP.name); else { netSendRel({e:'npay',name:MP.name}); modal(`<h2>PAID ✔</h2><p>Continuing…</p>`,{}); } }); }, g:()=>{ netSendRel({e:'ngive'}); if(NET.role==='host'){ clearTimeout(NET.contT); NET.waitPay=false; netSendRel({e:'nover'}); netGameOver(); } else modal(`<h2>WAITING…</h2><p>Your partner can still pay to continue.</p>`,{}); }});
 }
@@ -2534,7 +2534,7 @@ function netGameOver(){ state='modal'; if(NET.role==='host'){ P.coop=P.coop||{};
   modal(`<h2>GAME OVER</h2><p>You reached stage ${run.stage} together.</p><div class="stat">${run.score.toLocaleString()}</div><button class="big" data-a="r">🔁 BACK TO ROOM</button><button class="mid" data-a="q">LEAVE</button>`,{r:()=>{ netStop(); mpRoom(); }, q:()=>netQuit()}); }
 function netResult(idx){ state='modal'; const meIdx=NET.role==='host'?0:1; const t= idx===meIdx?'🏆 YOU WIN!': idx===-1?'🤝 DRAW!':'🏁 '+esc(NET.names[idx]||'P'+(idx+1))+' WINS!';
   if(idx===meIdx){ P.coins+=50; save(); }
-  modal(`<h2>${t}</h2><p>${idx===meIdx?'+50 🪙':''}</p><button class="big" data-a="r">🔁 BACK TO ROOM</button><button class="mid" data-a="q">LEAVE</button>`,{r:()=>{ netStop(); mpRoom(); }, q:()=>netQuit()}); }
+  modal(`<h2>${t}</h2><p>${idx===meIdx?'+50 💰':''}</p><button class="big" data-a="r">🔁 BACK TO ROOM</button><button class="mid" data-a="q">LEAVE</button>`,{r:()=>{ netStop(); mpRoom(); }, q:()=>netQuit()}); }
 function netStop(){ NET.on=false; MP.coop=false; try{ NET.dc&&NET.dc.close(); NET.peer&&NET.peer.close(); }catch(e){} NET.dc=null; NET.peer=null; NET.rtcOk=false; Math.random=mpRealRandom; P.diff=MP.prevDiff; if(window.RMXL) RMXL.setBusy(false); }
 function netQuit(msg){ netSendRel({e:'nquit'}); netStop(); mpLeave(); if(msg) modal(`<h2>${msg}</h2><button class="big" data-a="m">MENU</button>`,{m:toMenu}); else toMenu(); }
 
@@ -2577,8 +2577,8 @@ function bindGoldPacks(back){
   if(signedIn()) walletRefresh();
 }
 function goldStore(back, title){
-  if(PLAYMODE){ modal(`<h2>🪙 GOLD</h2><p>Gold is earned by playing: coins in every stage, stage-clear bonuses, daily gifts, missions and the NEXT PASS.</p><button class="big" data-a="b">OK</button>`,{b:back}); return; }
-  modal(`<h2>${title||'🛒 BUY GOLD'}</h2><div class="abshop"><div class="bal">🪙 <b class="coins">${totalGold().toLocaleString()}</b> GOLD${boughtNote()}</div>${goldPackRows()}<p class="note">${GOLD_NOTE}</p></div><button class="mid" data-a="b">◀ BACK</button>`,{b:back});
+  if(PLAYMODE){ modal(`<h2>💰 GOLD</h2><p>Gold is earned by playing: coins in every stage, stage-clear bonuses, daily gifts, missions and the NEXT PASS.</p><button class="big" data-a="b">OK</button>`,{b:back}); return; }
+  modal(`<h2>${title||'🛒 BUY GOLD'}</h2><div class="abshop"><div class="bal">💰 <b class="coins">${totalGold().toLocaleString()}</b> GOLD${boughtNote()}</div>${goldPackRows()}<p class="note">${GOLD_NOTE}</p></div><button class="mid" data-a="b">◀ BACK</button>`,{b:back});
   bindGoldPacks(()=>goldStore(back,title));
 }
 function redeemModal(back){
@@ -2602,8 +2602,8 @@ function redeemModal(back){
       fetch(REDEEM_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':FIN.key,'Authorization':'Bearer '+tok},body:JSON.stringify({code,pid}),signal:ac?ac.signal:undefined})
       .then(r=>r.json().catch(()=>({ok:false,msg:r.ok?'':'Could not check the code right now. Please try again later.'})))
       .then(j=>{ done(); const n=Math.floor(+(j&&j.gold))||0;
-        if(j&&j.ok&&n>0&&typeof j.bought==='number'){ boughtWrite(j.bought); SFX.coin(); toast('+'+n.toLocaleString()+' GOLD ADDED'); inp.value=''; say('+'+n.toLocaleString()+' GOLD ADDED ✔ · Saved to your account · You now have 🪙 '+totalGold().toLocaleString(),true); }
-        else if(j&&j.ok&&n>0){ P.coins+=n; save(); goldUI(); SFX.coin(); toast('+'+n.toLocaleString()+' GOLD ADDED'); inp.value=''; say('+'+n.toLocaleString()+' GOLD ADDED ✔ · You now have 🪙 '+totalGold().toLocaleString(),true); }  // old server (before the wallet update): gold stays on this phone
+        if(j&&j.ok&&n>0&&typeof j.bought==='number'){ boughtWrite(j.bought); SFX.coin(); toast('+'+n.toLocaleString()+' GOLD ADDED'); inp.value=''; say('+'+n.toLocaleString()+' GOLD ADDED ✔ · Saved to your account · You now have 💰 '+totalGold().toLocaleString(),true); }
+        else if(j&&j.ok&&n>0){ P.coins+=n; save(); goldUI(); SFX.coin(); toast('+'+n.toLocaleString()+' GOLD ADDED'); inp.value=''; say('+'+n.toLocaleString()+' GOLD ADDED ✔ · You now have 💰 '+totalGold().toLocaleString(),true); }  // old server (before the wallet update): gold stays on this phone
         else if(j&&j.login){ SFX.bump(); say((j&&j.msg)||'Please sign in again.'); }
         else { SFX.bump(); say((j&&j.msg)||'That code did not work. Check it and try again.'); } })
       .catch(offline); }, offline); }, offline);
@@ -2648,7 +2648,7 @@ function spendGold(cost, cb){
       boughtWrite(+data || 0); P.coins = Math.max(0, P.coins - free); save(); goldUI(); end(true);
     }, ()=>{ walletRefresh(); end(false, OFFLINE_MSG); }); }, ()=>end(false, OFFLINE_MSG));
 }
-function goldNotice(msg, back){ modal(`<h2>🪙 GOLD</h2><p>${esc(msg)}</p><button class="big" data-a="b">OK</button>`, {b:back||(()=>{})}); }
+function goldNotice(msg, back){ modal(`<h2>💰 GOLD</h2><p>${esc(msg)}</p><button class="big" data-a="b">OK</button>`, {b:back||(()=>{})}); }
 function acctRow(){
   if(signedIn()) return `<div class="acct">🔐 Signed in as <b>${esc(acctMasked())}</b><br><span class="bn">${boughtRead().toLocaleString()}</span> bought gold safe in your account <button class="acctout" data-gout="1">SIGN OUT</button></div>`;
   return `<button class="gcode grest" data-grest="1">🔄 RESTORE PURCHASES</button><p class="note">Bought gold before? Sign in with the same email to get it back on this phone.</p>`;
@@ -2708,7 +2708,7 @@ function buyReady(pack, back){
 }
 function restoreDone(back, ok){
   const b=boughtRead();
-  modal(`<h2>🔄 PURCHASES RESTORED</h2><p class="gnote">Signed in as <b>${esc(acctMasked())}</b>.</p><div class="stat">🪙 ${b.toLocaleString()}</div><p>bought gold in your account${ok===false?' (last known — could not reach the server just now)':''}</p><p class="gnote">Total gold on this phone: 🪙 ${totalGold().toLocaleString()}</p><button class="big" data-a="b">OK</button>`, {b:back});
+  modal(`<h2>🔄 PURCHASES RESTORED</h2><p class="gnote">Signed in as <b>${esc(acctMasked())}</b>.</p><div class="stat">💰 ${b.toLocaleString()}</div><p>bought gold in your account${ok===false?' (last known — could not reach the server just now)':''}</p><p class="gnote">Total gold on this phone: 💰 ${totalGold().toLocaleString()}</p><button class="big" data-a="b">OK</button>`, {b:back});
 }
 function signOutModal(back){
   modal(`<h2>SIGN OUT?</h2><p class="gnote">Your bought gold stays safe in your account. Sign in again with the same email any time (🔄 RESTORE PURCHASES) to use it. Free gold you earned stays on this phone.</p><button class="big" data-a="y">SIGN OUT</button><button class="mid" data-a="n">CANCEL</button>`,
