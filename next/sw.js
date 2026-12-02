@@ -1,6 +1,6 @@
 /* NEXT-SW-1 · Remix NEXT offline cache (scope /remix-games/next/). Built by build.py — the version below changes on every new build. */
-const C='rnx-a6cd09535a';
-const URLS=["./", "games.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "hole-munch/", "crowd-rush/", "card-clash/", "hex-stack/", "swarm-siege/", "turf-grab/", "knife-rush/", "triple-tile/", "boulder-blast/"];
+const C='rnx-e22082d354';
+const URLS=["./", "games.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "hole-munch/", "crowd-rush/", "card-clash/", "hex-stack/", "swarm-siege/", "turf-grab/", "knife-rush/", "triple-tile/", "boulder-blast/", "stick-bridge/", "putt-party/", "beat-bounce/"];
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>Promise.all(URLS.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{}))))); });
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('rnx-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 function put(req,res){ if(res&&res.ok&&res.type==='basic'){ const cp=res.clone(); caches.open(C).then(c=>c.put(req,cp)); } return res; }
