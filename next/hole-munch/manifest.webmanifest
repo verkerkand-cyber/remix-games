@@ -1,0 +1,32 @@
+{
+ "name": "Hole Munch · Remix NEXT",
+ "short_name": "Hole Munch",
+ "description": "Hole Munch — 100 stages, plays offline. Part of Remix NEXT.",
+ "start_url": "./?app=1",
+ "scope": "./",
+ "id": "./?app=1",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#0d0b1e",
+ "theme_color": "#0d0b1e",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
