@@ -610,7 +610,7 @@ const K={walk:{r:16,hp:3,sp:42,c:'#7ad04a',dmg:3},run:{r:12,hp:2,sp:95,c:'#e8d04
 const UPS=[{id:'gun',icon:'🪖',name:'+2 GUNNERS',desc:'Two more gunners on the wall.'},{id:'dmg',icon:'💪',name:'BIG BULLETS',desc:'Gunners hit 40% harder.'},{id:'rate',icon:'⚡',name:'RAPID FIRE',desc:'Gunners shoot 25% faster.'},
   {id:'fix',icon:'🧱',name:'REBUILD',desc:'Repair the wall +40% (and +10% max).'},{id:'mortar',icon:'💥',name:'MEGA MORTAR',desc:'Mortar blasts are bigger and stronger.'},{id:'reload',icon:'⏱️',name:'FAST RELOAD',desc:'Mortar reloads 30% faster.'}];
 function waveCount(){ return api.content===0?2:Math.round(easy()?3+Math.floor(api.level/4):api.dv([4,5,5],6,6)); }
-function waveSize(){ return Math.round((api.content===0?8:easy()?10+api.level:api.dv([22,36,30],40,46))*(1+wave*0.18)); }
+function waveSize(){ return Math.round((api.content===0?8:easy()?10+api.level:api.dv([22,30,34],40,46))*(1+wave*0.18)); }
 const GAME=window.GAME={
   id:'last-wall',title:'Last Wall',titleHTML:'LAST<br>WALL',tagline:'HOLD THE WALL · 100 STAGES',
   build:'BUILD-LW-1.0 · 2026-12-02',theme:{a:'#c8a060',b:'#ff5a3a',bg:'#141010'},
@@ -663,7 +663,7 @@ const GAME=window.GAME={
     morT=Math.max(0,morT-dt); wall.shake=Math.max(0,wall.shake-dt);
     // spawn the wave
     if(waveLeft>0){ spawnT-=dt; if(spawnT<=0){ spawnT=easy()?0.9:api.dv([0.7,0.45,0.42],0.34,0.26); waveLeft--; const r=Math.random(); let k=r<0.6?'walk':r<0.85?'run':'walk'; if(api.content>=2||api.level>15){ if(r>0.9) k='brute'; else if(r>0.8) k='flyer'; }
-      const b=K[k], hk=easy()?0.8:api.dv([1.3,2.2,1.8],2.5,2.9); foes.push({k,x:W+rnd(20,120),y:rnd(GY0+20,GY1-20),r:b.r,hp:Math.ceil(b.hp*hk),hp0:Math.ceil(b.hp*hk),hit:0,ph:rnd(0,6),atk:0}); } }
+      const b=K[k], hk=easy()?0.8:api.dv([1.3,2.0,2.2],2.5,2.9); foes.push({k,x:W+rnd(20,120),y:rnd(GY0+20,GY1-20),r:b.r,hp:Math.ceil(b.hp*hk),hp0:Math.ceil(b.hp*hk),hit:0,ph:rnd(0,6),atk:0}); } }
     if(boss&&!boss.on&&waveLeft<=0){ boss.on=1; api.toast('THE HORDE KING ARRIVES!'); api.sfx.boom(); }
     // foes
     const fz=eff.freeze>0;
@@ -1054,7 +1054,7 @@ function confetti(style){
 }
 })();
 </script>
-<script>window.RNX_GAMES = window.RNX_GAMES || [["hole-munch", "Hole Munch"], ["crowd-rush", "Crowd Rush"], ["card-clash", "Card Clash"], ["hex-stack", "Hex Stack"], ["swarm-siege", "Swarm Siege"], ["turf-grab", "Turf Grab"], ["knife-rush", "Knife Rush"], ["triple-tile", "Triple Tile"], ["boulder-blast", "Boulder Blast"], ["stick-bridge", "Stick Bridge"], ["putt-party", "Putt Party"], ["beat-bounce", "Beat Bounce"], ["flip-runner", "Flip Runner"], ["squad-strike", "Squad Strike"], ["road-rampage", "Road Rampage"], ["last-wall", "Last Wall"]];   // NEXT-SHELL-1: the Remix NEXT game list (filled in by build.py from home/games.json)
+<script>window.RNX_GAMES = window.RNX_GAMES || [["hole-munch", "Hole Munch"], ["crowd-rush", "Crowd Rush"], ["card-clash", "Card Clash"], ["hex-stack", "Hex Stack"], ["swarm-siege", "Swarm Siege"], ["turf-grab", "Turf Grab"], ["knife-rush", "Knife Rush"], ["triple-tile", "Triple Tile"], ["boulder-blast", "Boulder Blast"], ["stick-bridge", "Stick Bridge"], ["putt-party", "Putt Party"], ["beat-bounce", "Beat Bounce"], ["flip-runner", "Flip Runner"], ["squad-strike", "Squad Strike"], ["road-rampage", "Road Rampage"], ["last-wall", "Last Wall"], ["merge-army", "Merge Army"], ["castle-clash", "Castle Clash"]];   // NEXT-SHELL-1: the Remix NEXT game list (filled in by build.py from home/games.json)
 
 /* ===== REMIX NEXT SHELL 1.0 · NEXT-SHELL-1 (built on Remix Arcade shell v1.6) · SHELL-LAYOUT-2 · SHELL-LANDSCAPE-1 · SHELL-GOLD-1 · SHELL-LOGIN-1 · SHELL-CONT-1 — shared menus, saves, ability shop, gold coins, HUD, tutorial, input, fx, settings, beginner assist ===== */
 (function(){
@@ -2568,8 +2568,12 @@ try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) add
 
 
 /* NEXT-INSTALL-1: every game is its own installable app (own name + icon). Button on the start menu. */
-(function(){ const b=$('#btnInst'); if(!b) return; const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  if(sa){ b.style.display='none'; return; } let ev=null;
+(function(){ const b=$('#btnInst'); if(!b) return; const sa=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+  if(window.top!==window){ b.textContent='✅ IN THE APP'; b.addEventListener('click',()=>{ SFX.click(); modal(`<h2>✅ YOU'RE IN THE APP</h2><p>You are playing inside the Remix NEXT app.</p><button class="big" data-a="ok">OK</button>`,{ok:()=>{}}); }); return; } /*NEXT-INSTALL-4*/
+  try{ if(/[?&]app=1\b/.test(location.search)) sessionStorage.setItem('rnxApp','1'); }catch(e){} let mine=false; try{ mine=sessionStorage.getItem('rnxApp')==='1'; }catch(e){}
+  if(sa&&!mine){ /*NEXT-INSTALL-3 inside another app (Remix Arcade)*/ const url=location.origin+location.pathname, android=/android/i.test(navigator.userAgent);
+    b.addEventListener('click',()=>{ SFX.click(); modal(`<h2>📲 INSTALL ${esc(G.title.toUpperCase())}</h2><p>You are inside the <b>Remix Arcade</b> app, so this game can't install from here.</p>`+(android?`<p>Tap <b>OPEN IN CHROME</b>, then tap 📲 INSTALL GAME there.</p><button class="big" data-a="go">OPEN IN CHROME</button>`:`<p>Open <b>Safari</b>, go to<br><b style="word-break:break-all">${esc(url)}</b><br>then Share ⬆️ → <b>Add to Home Screen</b>.</p>`)+`<button class="big" data-a="ok">OK</button>`,{ok:()=>{},go:()=>{ location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end'; }}); }); return; }
+  if(sa){ /*NEXT-INSTALL-2*/ b.textContent='✅ IN THE APP'; b.addEventListener('click',()=>{ SFX.click(); modal(`<h2>✅ YOU'RE IN THE APP</h2><p>You are playing inside the installed Remix NEXT app, so there is nothing more to install.</p><p style="opacity:.85">Want <b>${esc(G.title)}</b> as its own icon too? Open this address in <b>Chrome</b>, then tap 📲 INSTALL GAME:<br><b style="word-break:break-all">${esc(location.href.split('?')[0])}</b></p><button class="big" data-a="ok">OK</button>`,{ok:()=>{}}); }); return; } let ev=null;
   addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; b.classList.add('glow'); });
   addEventListener('appinstalled',()=>{ b.style.display='none'; toast('INSTALLED! LOOK FOR '+G.title.toUpperCase()+' ON YOUR HOME SCREEN'); });
   b.addEventListener('click',()=>{ SFX.click();
