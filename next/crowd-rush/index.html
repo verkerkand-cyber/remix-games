@@ -1289,7 +1289,7 @@ function confetti(style){
 }
 })();
 </script>
-<script>window.RNX_GAMES = window.RNX_GAMES || [["hole-munch", "Hole Munch"], ["crowd-rush", "Crowd Rush"], ["card-clash", "Card Clash"], ["hex-stack", "Hex Stack"], ["swarm-siege", "Swarm Siege"], ["turf-grab", "Turf Grab"], ["knife-rush", "Knife Rush"], ["triple-tile", "Triple Tile"], ["boulder-blast", "Boulder Blast"], ["stick-bridge", "Stick Bridge"], ["putt-party", "Putt Party"], ["beat-bounce", "Beat Bounce"]];   // NEXT-SHELL-1: the Remix NEXT game list (filled in by build.py from home/games.json)
+<script>window.RNX_GAMES = window.RNX_GAMES || [["hole-munch", "Hole Munch"], ["crowd-rush", "Crowd Rush"], ["card-clash", "Card Clash"], ["hex-stack", "Hex Stack"], ["swarm-siege", "Swarm Siege"], ["turf-grab", "Turf Grab"], ["knife-rush", "Knife Rush"], ["triple-tile", "Triple Tile"], ["boulder-blast", "Boulder Blast"], ["stick-bridge", "Stick Bridge"], ["putt-party", "Putt Party"], ["beat-bounce", "Beat Bounce"], ["flip-runner", "Flip Runner"], ["squad-strike", "Squad Strike"], ["road-rampage", "Road Rampage"], ["last-wall", "Last Wall"], ["merge-army", "Merge Army"], ["castle-clash", "Castle Clash"], ["sniper-ridge", "Sniper Ridge"], ["power-tower", "Power Tower"], ["heli-strike", "Heli Strike"], ["pirate-broadside", "Pirate Broadside"], ["tank-convoy", "Tank Convoy"], ["dragon-rider", "Dragon Rider"], ["crush-rush", "Crush Rush"], ["hero-squad", "Hero Squad"], ["survivor-camp", "Survivor Camp"], ["ninja-slice", "Ninja Slice"], ["arrow-army", "Arrow Army"], ["mech-smash", "Mech Smash"], ["zombie-bus", "Zombie Bus"]];   // NEXT-SHELL-1: the Remix NEXT game list (filled in by build.py from home/games.json)
 
 /* ===== REMIX NEXT SHELL 1.0 · NEXT-SHELL-1 (built on Remix Arcade shell v1.6) · SHELL-LAYOUT-2 · SHELL-LANDSCAPE-1 · SHELL-GOLD-1 · SHELL-LOGIN-1 · SHELL-CONT-1 — shared menus, saves, ability shop, gold coins, HUD, tutorial, input, fx, settings, beginner assist ===== */
 (function(){
@@ -2802,18 +2802,22 @@ try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) add
   fetch(FIN.sb+'/rest/v1/rpc/bump_visit',{method:'POST',keepalive:true,headers:{'apikey':FIN.key,'Content-Type':'application/json'},body:JSON.stringify({p_page:page,p_vid:v})}).catch(()=>{}); }catch(e){} })();
 
 
-/* NEXT-INSTALL-1: every game is its own installable app (own name + icon). Button on the start menu. */
-(function(){ const b=$('#btnInst'); if(!b) return; const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  if(sa){ b.style.display='none'; return; } let ev=null;
-  addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; b.classList.add('glow'); });
-  addEventListener('appinstalled',()=>{ b.style.display='none'; toast('INSTALLED! LOOK FOR '+G.title.toUpperCase()+' ON YOUR HOME SCREEN'); });
-  b.addEventListener('click',()=>{ SFX.click();
-    if(ev){ ev.prompt(); ev.userChoice.then(r=>{ if(r.outcome==='accepted') b.style.display='none'; ev=null; }); return; }
-    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    modal(`<h2>📲 INSTALL ${esc(G.title.toUpperCase())}</h2>`+(ios?
-      `<p><b>On iPhone / iPad (Safari):</b></p><ol style="text-align:left;line-height:1.7"><li>Tap the <b>Share</b> button ⬆️ (bottom of the screen)</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol>`:
-      `<p><b>On Android (Chrome):</b></p><ol style="text-align:left;line-height:1.7"><li>Tap the <b>⋮</b> menu (top right)</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>)</li><li>Tap <b>Install</b></li></ol><p><b>On a PC (Chrome / Edge):</b> click the install icon ⊕ at the right end of the address bar.</p>`)+
-      `<p style="opacity:.8">The game then opens from its own icon and plays offline.</p><button class="big" data-a="ok">OK</button>`,{ok:()=>{}}); });
+/* NEXT-INSTALL-5: every game installs as its own app from /remix-play/<id>/ (outside the Remix Arcade + Remix NEXT app scopes) */
+(function(){ const b=$('#btnInst'); if(!b) return;
+  const PLAY=location.origin+'/remix-play/'+G.id+'/';
+  let T=null; try{ if(window.top!==window){ T=window.top; void T.location.pathname; } }catch(e){ T=null; }
+  const tp=T?T.location.pathname:'';
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const steps=ios?`<p><b>On iPhone / iPad (Safari):</b></p><ol style="text-align:left;line-height:1.7"><li>Tap the <b>Share</b> button ⬆️</li><li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol>`:`<p><b>On Android (Chrome):</b></p><ol style="text-align:left;line-height:1.7"><li>Tap the <b>⋮</b> menu (top right)</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>)</li><li>Tap <b>Install</b></li></ol><p><b>On a PC:</b> click the install icon ⊕ at the right end of the address bar.</p>`;
+  const openPlay=`<p>This game gets its <b>own icon</b> from its own page. Open it in <b>Chrome</b> (or Safari on iPhone), then tap <b>📲 INSTALL GAME</b> there:</p><p><b style="word-break:break-all">${esc(PLAY)}</b></p><button class="big" data-a="go">OPEN THE GAME PAGE</button>`;
+  if(T&&tp.indexOf('/remix-play/')===0){ // inside this game's own app page
+    if(T.__rnxApp){ b.textContent='✅ IN THE APP'; b.addEventListener('click',()=>{ SFX.click(); modal(`<h2>✅ INSTALLED</h2><p><b>${esc(G.title)}</b> is installed as its own app on your home screen.</p><button class="big" data-a="ok">OK</button>`,{ok:()=>{}}); }); return; }
+    b.addEventListener('click',()=>{ SFX.click(); const ev=T.__rnxBip; if(ev){ ev.prompt(); ev.userChoice.then(r=>{ if(r.outcome==='accepted'){ b.textContent='✅ IN THE APP'; toast('INSTALLED! LOOK FOR '+G.title.toUpperCase()+' ON YOUR HOME SCREEN'); } T.__rnxBip=null; }); return; }
+      modal(`<h2>📲 INSTALL ${esc(G.title.toUpperCase())}</h2>`+steps+`<button class="big" data-a="ok">OK</button>`,{ok:()=>{}}); }); return; }
+  // inside the Remix NEXT app, the Remix Arcade app, or a normal browser tab
+  b.addEventListener('click',()=>{ SFX.click(); const inApp=!!T||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+    if(!inApp){ location.href=PLAY; return; }
+    modal(`<h2>📲 INSTALL ${esc(G.title.toUpperCase())}</h2>`+openPlay+`<button class="big" data-a="ok">OK</button>`,{ok:()=>{},go:()=>{ window.open(PLAY,'_blank'); }}); });
 })();
 })();
 
