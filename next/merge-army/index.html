@@ -609,7 +609,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const RANK=[null,{c:'#7ad04a',n:'Recruit'},{c:'#3a8aff',n:'Private'},{c:'#a050ff',n:'Sergeant'},{c:'#ff8a1a',n:'Captain'},{c:'#ff3b5c',n:'Major'},{c:'#ffd23f',n:'General'},{c:'#3df2ff',n:'Hero'},{c:'#ffffff',n:'Legend'}];
 const K={walk:{r:16,hp:4,sp:40,c:'#6ab04a',dmg:5,e:3},run:{r:12,hp:3,sp:90,c:'#e0c040',dmg:4,e:3},brute:{r:28,hp:30,sp:24,c:'#b0503a',dmg:12,e:8},bat:{r:13,hp:4,sp:70,c:'#9050d0',dmg:4,e:3}};
 function waveCount(){ return api.content===0?2:Math.round(easy()?3+Math.floor(api.level/5):api.dv([4,4,4],5,5)); }
-function waveSize(){ return Math.round((api.content===0?10:easy()?12+api.level:api.dv([18,26,24],32,36))*(1+(wave-1)*0.2)); }
+function waveSize(){ return Math.round((api.content===0?10:easy()?12+api.level:api.dv([18,24,28],32,36))*(1+(wave-1)*0.2)); }
 function cost(){ return 10+Math.floor(bought*1.5); }
 const GAME=window.GAME={
   id:'merge-army',title:'Merge Army',titleHTML:'MERGE<br>ARMY',tagline:'MERGE · DEFEND · 100 STAGES',
@@ -668,7 +668,7 @@ const GAME=window.GAME={
     base.shake=Math.max(0,base.shake-dt);
     if(waveGap>0){ waveGap-=dt; if(waveGap<=0) startWave(); }
     if(waveLeft>0){ spawnT-=dt; if(spawnT<=0){ spawnT=easy()?1:api.dv([0.75,0.5,0.45],0.36,0.28); waveLeft--; const r=Math.random(); let k=r<0.65?'walk':'run'; if(api.content>=2||api.level>15){ if(r>0.9) k='brute'; else if(r>0.8) k='bat'; }
-      const b=K[k], hk=(easy()?0.8:api.dv([1.1,1.5,1.4],1.9,2.2))*(1+(wave-1)*0.12); foes.push({k,x:W+rnd(20,120),y:rnd(GY0+20,GY1-20),r:b.r,hp:Math.ceil(b.hp*hk),hp0:Math.ceil(b.hp*hk),hit:0,ph:rnd(0,6),atk:0}); } }
+      const b=K[k], hk=(easy()?0.8:api.dv([1.1,1.4,1.6],1.9,2.2))*(1+(wave-1)*0.12); foes.push({k,x:W+rnd(20,120),y:rnd(GY0+20,GY1-20),r:b.r,hp:Math.ceil(b.hp*hk),hp0:Math.ceil(b.hp*hk),hit:0,ph:rnd(0,6),atk:0}); } }
     if(boss&&!boss.on&&waveLeft<=0){ boss.on=1; api.toast('THE OGRE KING ARRIVES!'); api.sfx.boom(); }
     foes.forEach(f=>{ f.hit=Math.max(0,f.hit-dt); f.ph+=dt; const b=K[f.k]; if(f.x>BX+f.r) f.x-=b.sp*dt*(1+api.dk*0.08); else { f.atk-=dt; if(f.atk<=0){ f.atk=1; hurt(b.dmg); } } });
     if(boss&&boss.on){ boss.hit=Math.max(0,boss.hit-dt); if(boss.x>BX+boss.r) boss.x-=boss.sp*dt; else { boss.atk-=dt; if(boss.atk<=0){ boss.atk=1.4; hurt(14); api.fx.shake(12); } } }
@@ -1066,7 +1066,7 @@ function confetti(style){
 }
 })();
 </script>
-<script>window.RNX_GAMES = window.RNX_GAMES || [["hole-munch", "Hole Munch"], ["crowd-rush", "Crowd Rush"], ["card-clash", "Card Clash"], ["hex-stack", "Hex Stack"], ["swarm-siege", "Swarm Siege"], ["turf-grab", "Turf Grab"], ["knife-rush", "Knife Rush"], ["triple-tile", "Triple Tile"], ["boulder-blast", "Boulder Blast"], ["stick-bridge", "Stick Bridge"], ["putt-party", "Putt Party"], ["beat-bounce", "Beat Bounce"], ["flip-runner", "Flip Runner"], ["squad-strike", "Squad Strike"], ["road-rampage", "Road Rampage"], ["last-wall", "Last Wall"], ["merge-army", "Merge Army"]];   // NEXT-SHELL-1: the Remix NEXT game list (filled in by build.py from home/games.json)
+<script>window.RNX_GAMES = window.RNX_GAMES || [["hole-munch", "Hole Munch"], ["crowd-rush", "Crowd Rush"], ["card-clash", "Card Clash"], ["hex-stack", "Hex Stack"], ["swarm-siege", "Swarm Siege"], ["turf-grab", "Turf Grab"], ["knife-rush", "Knife Rush"], ["triple-tile", "Triple Tile"], ["boulder-blast", "Boulder Blast"], ["stick-bridge", "Stick Bridge"], ["putt-party", "Putt Party"], ["beat-bounce", "Beat Bounce"], ["flip-runner", "Flip Runner"], ["squad-strike", "Squad Strike"], ["road-rampage", "Road Rampage"], ["last-wall", "Last Wall"], ["merge-army", "Merge Army"], ["castle-clash", "Castle Clash"]];   // NEXT-SHELL-1: the Remix NEXT game list (filled in by build.py from home/games.json)
 
 /* ===== REMIX NEXT SHELL 1.0 · NEXT-SHELL-1 (built on Remix Arcade shell v1.6) · SHELL-LAYOUT-2 · SHELL-LANDSCAPE-1 · SHELL-GOLD-1 · SHELL-LOGIN-1 · SHELL-CONT-1 — shared menus, saves, ability shop, gold coins, HUD, tutorial, input, fx, settings, beginner assist ===== */
 (function(){
