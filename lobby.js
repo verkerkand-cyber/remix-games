@@ -53,7 +53,7 @@
   // ---------- 👥 PLAY WITH A FRIEND (the main, simple entry) ----------
   L.friend=function(){
     var b=sheet('<h3>👥 PLAY WITH A FRIEND</h3><p>'+(HOME?'Play a game together on 2 phones.':'Play <b>'+esc(L.gameTitle)+'</b> together on 2 phones.')+'</p>'+
-      '<div class="two"><button class="tile ti" id="fInv"><i>📨</i>INVITE A FRIEND<small>get a link to send</small></button><button class="tile tc" id="fCode"><i>🔑</i>I HAVE A CODE<small>my friend sent one</small></button></div>'+
+      '<div class="two"><button class="tile ti" id="fInv"><i>📨</i>INVITE A FRIEND<small>get a code to tell them</small></button><button class="tile tc" id="fCode"><i>🔑</i>I HAVE A CODE<small>my friend told me one</small></button></div>'+
       '<div class="me">You are <b>'+esc(L.nick())+'</b> <button class="lnk" id="fName">✏️ change</button></div>'+
       '<div class="two" style="margin-top:6px"><button class="t" id="fOn" style="flex:1">🟢 see who\'s online</button>'+(HOME?'':'<button class="t" id="fMore" style="flex:1">⚙️ more options</button>')+'</div>'+
       '<button class="rx" id="fX">CLOSE</button>','friend');
@@ -78,19 +78,17 @@
     window.rmxInvite(function(room){ L.share(room); });
   };
   L.link=function(room,game){ var base=game? location.origin+ROOT+game+'/' : location.origin+location.pathname.replace(/[^\/]*$/,''); return base+'?room='+encodeURIComponent(room); };
+  // SAFE-INVITE-1 (Andrew, 5 Dec 2026): no WhatsApp / share / copy-link invites — kids tell a friend the room CODE, so nobody swaps phone numbers through the games.
   L.share=function(room){
-    var url=L.link(room), title=L.gameTitle||'Remix Arcade', txt='🎮 Play '+title+' with me on Remix Arcade! Tap the link to join my room ('+room+'):';
-    var b=sheet('<h3>📨 SEND THIS TO YOUR FRIEND</h3><div class="code">'+esc(room)+'</div>'+
-      (navigator.share?'<button class="rb inv" id="fSh">📤 SHARE INVITE</button>':'')+
-      '<button class="rb '+(navigator.share?'t':'inv')+'" id="fCp">📋 COPY LINK</button>'+
-      '<p style="font-size:13px">Your friend taps the link and lands in your room. Or they open <b>'+esc(title)+'</b>, tap 👥 PLAY WITH A FRIEND → 🔑 I HAVE A CODE and type <b>'+esc(room)+'</b>.</p>'+
+    var title=L.gameTitle||'Remix Arcade';
+    var b=sheet('<h3>🔑 TELL YOUR FRIEND THIS CODE</h3><div class="code">'+esc(room)+'</div>'+
+      '<p style="font-size:13px">Your friend opens <b>'+esc(title)+'</b>, taps 👥 PLAY WITH A FRIEND → 🔑 I HAVE A CODE and types <b>'+esc(room)+'</b>.</p>'+
+      '<p style="font-size:12px;opacity:.8">🛡️ Only play with friends you know. Never share your phone number, address or real name in a game.</p>'+
       '<p class="wait">⏳ Waiting for your friend…</p><button class="rx" id="fX">OK</button>','share');
     L.shareRoom=room;
-    on(b,'fSh',function(){ try{ navigator.share({title:'Remix Arcade',text:txt,url:url}).catch(function(e){ if(!e||e.name!=='AbortError') copy(); }); }catch(e){ copy(); } });
-    function copy(){ var btn=b.querySelector('#fCp'); copyText(txt+' '+url).then(function(ok){ if(!btn) return; btn.textContent=ok?'✔ COPIED — now paste it to your friend':'Hold the code above to copy it'; setTimeout(function(){ if(btn.isConnected) btn.textContent='📋 COPY LINK'; },3000); }); }
-    on(b,'fCp',copy); on(b,'fX',L.close);
+    on(b,'fX',L.close);
   };
-  L.whatsapp=L.share; // the room screen's invite button (shell.js calls RMXL.whatsapp) now opens the share sheet
+  L.whatsapp=L.share; // old game pages call RMXL.whatsapp — it now only shows the room code (SAFE-INVITE-1)
   function copyText(t){
     function legacy(){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,t.length); var ok=document.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; } }
     if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t).then(function(){ return true; },legacy);
@@ -197,7 +195,7 @@
     for(var i=0;i<m.length;i++){ var b=m[i], t=b.textContent;
       if(!two && !race && t.indexOf('MULTIPLAYER (2')>=0 && b.getAttribute('data-a')==='m'){ var s=b.parentNode.querySelector('[data-a="s"]'); if(s){ s.click(); return; } }
       if((two||race) && (t==='👥 MULTIPLAYER (2–3)'||t==='👥 2 PLAYER — PLAY TOGETHER'||t==='👥 RACE A FRIEND — FIRST TO FINISH WINS')){ b.textContent=FR; }
-      if(t==='📲 INVITE ON WHATSAPP'){ b.textContent='📨 SEND INVITE LINK'; b.style.background='linear-gradient(90deg,#ff3bd4,#ffd23f)'; b.style.color='#14061f'; }
+      if(t==='📲 INVITE ON WHATSAPP'||t==='📨 SEND INVITE LINK'){ b.style.display='none'; }
       if(t==='🟢 INVITE ONLINE PLAYERS'){ b.textContent='🟢 see who\'s online'; b.style.opacity='.85'; }
       if(two){
         if(t.indexOf('START RACE')>=0&&b.style.display!=='none'){ b.style.display='none'; }
@@ -205,7 +203,7 @@
       }
     }
     var ps=document.querySelectorAll('#modal p'); for(var j=0;j<ps.length;j++){ var x=ps[j];
-      if(x.textContent==='Send this code to your friends on WhatsApp.') x.textContent='Tap 📨 SEND INVITE LINK to send this room to a friend.';
+      if(x.textContent==='Send this code to your friends on WhatsApp.') x.textContent='Tell your friend this code. They tap 🔑 I HAVE A CODE and type it in. Never share your phone number in a game.';
       if(two){
         if(x.textContent.indexOf('Race 1 or 2 friends')===0) x.textContent='Play the whole game TOGETHER with 1 friend on 2 phones. Create a room and send the code, or join with a code.';
         if(x.textContent.indexOf('Waiting for the host to start')>=0) x.innerHTML='<b>Waiting for the host to tap PLAY TOGETHER…</b>';

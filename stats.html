@@ -7,7 +7,7 @@ body{margin:0;background:#0b0718;color:#f2eefa;font:15px system-ui,sans-serif;pa
 main{width:min(760px,100%)}
 h1{font-size:22px;margin:4px 0 2px}
 .sub{color:#b8b0cc;font-size:13px;margin:0 0 14px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
 .tile{background:#17112a;border:1px solid #2c2347;border-radius:14px;padding:12px}
 .tile span{display:block;color:#b8b0cc;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .tile b{display:block;font-size:30px;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -29,6 +29,7 @@ button{font:700 14px system-ui,sans-serif;border:1px solid #4fb3ff;background:#4
 <p class="sub"><b>People</b> = different phones/computers that day. <b>Opens</b> = games/pages opened (one per page per tab). South African time. People counting started 11 Nov. <button id="rf">↻ Refresh</button></p>
 <div class="tiles">
   <div class="tile"><span>People today</span><b id="pToday">–</b></div>
+  <div class="tile"><span>📔 Journal people today</span><b id="jToday">–</b></div>
   <div class="tile"><span>Opens today</span><b id="tToday">–</b></div>
   <div class="tile"><span>Opens 7 days</span><b id="t7">–</b></div>
   <div class="tile"><span>Opens 30 days</span><b id="t30">–</b></div>
@@ -36,9 +37,9 @@ button{font:700 14px system-ui,sans-serif;border:1px solid #4fb3ff;background:#4
 <div id="msg" class="msg" hidden></div>
 <div class="cols">
   <section><h2>People per day (last 30 days)</h2><div class="bl" id="ppl"></div><h2>Opens per day</h2><div class="bl" id="days"></div></section>
-  <section><h2>Top games (opens, last 30 days)</h2><div class="bl" id="top"></div></section>
+  <section><h2>📔 My Digital Journal — signed-in people per day <small style="font-weight:400;opacity:.7">(started 4 Dec)</small></h2><div class="bl" id="jppl"></div><h2>Top games (opens, last 30 days)</h2><div class="bl" id="top"></div></section>
 </div>
-<p class="foot">STATS-2 · counts only — no names, IPs or emails. A random number on each phone is used only to count people per day; it is scrambled with the date so days can't be linked.</p>
+<p class="foot">STATS-3 · counts only — no names, IPs or emails. A random number on each phone is used only to count people per day; it is scrambled with the date so days can't be linked.</p>
 </main>
 <script>
 (function(){
@@ -55,7 +56,7 @@ button{font:700 14px system-ui,sans-serif;border:1px solid #4fb3ff;background:#4
     fetch(SB+'/rest/v1/rpc/get_visit_stats',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_days:30})})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(rows){ draw(rows); return fetch(SB+'/rest/v1/rpc/get_unique_stats',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_days:30})}); })
-      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(drawPeople).catch(function(e){ $('msg').hidden=false; $('msg').textContent='Could not load the numbers ('+e.message+'). Check your internet, or the visit counter SQL may not be set up yet.'; });
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(drawPeople).then(function(){ return fetch(SB+'/rest/v1/rpc/get_app_stats',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_days:30})}); }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(drawJournal).catch(function(e){ $('msg').hidden=false; $('msg').textContent='Could not load the numbers ('+e.message+'). Check your internet, or the visit counter SQL may not be set up yet.'; });
   }
   function draw(rows){
     var now=new Date(), today=sast(now), byDay={}, byPage={}, t7=0, t30=0, cut7=sast(new Date(now.getTime()-6*864e5));
@@ -72,6 +73,11 @@ button{font:700 14px system-ui,sans-serif;border:1px solid #4fb3ff;background:#4
     var days=[]; for(var i=0;i<30;i++){ var d=sast(new Date(now.getTime()-i*864e5)), dt=new Date(d+'T12:00:00Z');
       days.push({k:d,l:(i===0?'Today':dt.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})),tip:d,v:by[d]||0}); }
     bars($('ppl'),days,today); }
+  function drawJournal(rows){ var now=new Date(), today=sast(now), by={}; rows.forEach(function(r){ if(r.app==='diary') by[r.day]=+r.people||0; });
+    $('jToday').textContent=fmt(by[today]||0);
+    var days=[]; for(var i=0;i<30;i++){ var d=sast(new Date(now.getTime()-i*864e5)), dt=new Date(d+'T12:00:00Z');
+      days.push({k:d,l:(i===0?'Today':dt.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})),tip:d,v:by[d]||0}); }
+    bars($('jppl'),days,today); }
   $('rf').onclick=load; load();
 })();
 </script></body></html>
