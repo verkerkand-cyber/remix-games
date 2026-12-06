@@ -546,6 +546,7 @@ button,.gn{font-family:'Fredoka','Poppins',system-ui,sans-serif}
   <div id="joy" class="hidden"><i></i></div>
   <div id="hud" class="hidden">
     <div id="hudTop">
+      <div class="hs av" id="hudAv" title="Your avatar">😀</div>
       <div class="hs"><span>SCORE</span><b id="hudScore">0</b></div>
       <div class="hs"><span>STAGE</span><b id="hudStage">1</b></div>
       <div class="hs" id="hudLives"></div>
@@ -1076,7 +1077,7 @@ function confetti(style){
 }
 })();
 </script>
-<script>window.RNX_GAMES = window.RNX_GAMES || [["hole-munch", "Hole Munch"], ["crowd-rush", "Crowd Rush"], ["card-clash", "Card Clash"], ["hex-stack", "Hex Stack"], ["swarm-siege", "Swarm Siege"], ["turf-grab", "Turf Grab"], ["knife-rush", "Knife Rush"], ["triple-tile", "Triple Tile"], ["boulder-blast", "Boulder Blast"], ["stick-bridge", "Stick Bridge"], ["putt-party", "Putt Party"], ["beat-bounce", "Beat Bounce"], ["flip-runner", "Flip Runner"], ["squad-strike", "Squad Strike"], ["road-rampage", "Road Rampage"], ["last-wall", "Last Wall"], ["merge-army", "Merge Army"], ["castle-clash", "Castle Clash"], ["sniper-ridge", "Sniper Ridge"], ["power-tower", "Power Tower"], ["heli-strike", "Heli Strike"], ["pirate-broadside", "Pirate Broadside"], ["tank-convoy", "Tank Convoy"], ["dragon-rider", "Dragon Rider"], ["crush-rush", "Crush Rush"], ["hero-squad", "Hero Squad"], ["survivor-camp", "Survivor Camp"], ["ninja-slice", "Ninja Slice"], ["arrow-army", "Arrow Army"], ["mech-smash", "Mech Smash"], ["zombie-bus", "Zombie Bus"], ["gold-claw", "Gold Claw"], ["snake-army", "Snake Army"], ["bowl-smash", "Bowl Smash"], ["goal-rush", "Goal Rush"], ["kart-clash", "Kart Clash"], ["whack-a-mon", "Whack-a-Mon"], ["stack-tower", "Stack Tower"], ["fish-frenzy", "Fish Frenzy"], ["bridge-race", "Bridge Race"], ["rope-swing", "Rope Swing"], ["match-battle", "Match Battle"], ["puck-panic", "Puck Panic"], ["ski-escape", "Ski Escape"], ["pinball-smash", "Pinball Smash"], ["lava-climb", "Lava Climb"], ["maze-chomp", "Maze Chomp"], ["space-raiders", "Space Raiders"], ["ball-blitz", "Ball Blitz"], ["frog-hop", "Frog Hop"], ["bomb-maze", "Bomb Maze"], ["jelly-merge", "Jelly Merge"], ["asteroid-blaster", "Asteroid Blaster"], ["centi-panic", "Centi Panic"], ["ball-sort", "Ball Sort"], ["hoop-blast", "Hoop Blast"], ["missile-defense", "Missile Defense"], ["cube-hop", "Cube Hop"], ["pump-panic", "Pump Panic"], ["moon-lander", "Moon Lander"], ["knight-flap", "Knight Flap"], ["bubble-pop", "Bubble Pop"], ["block-merge", "Block Merge"], ["sumo-smash", "Sumo Smash"], ["helix-fall", "Helix Fall"], ["color-switch", "Color Switch"], ["artillery-ace", "Artillery Ace"], ["dino-dash", "Dino Dash"], ["baseball-bash", "Baseball Bash"], ["memory-flip", "Memory Flip"], ["piano-dash", "Piano Dash"], ["marble-zuma", "Marble Zuma"], ["punch-champ", "Punch Champ"], ["pipe-flow", "Pipe Flow"], ["skate-jam", "Skate Jam"], ["paper-plane", "Paper Plane"], ["block-jam", "Block Jam"], ["stumble-party", "Stumble Party"], ["brawl-arena", "Brawl Arena"], ["shadow-ninja", "Shadow Ninja"], ["doodle-guard", "Doodle Guard"], ["beat-dash", "Beat Dash"], ["hide-seek", "Hide & Seek"], ["obby-tower", "Obby Tower"], ["pizza-rush", "Pizza Rush"], ["ricochet-agent", "Ricochet Agent"], ["pin-rescue", "Pin Rescue"], ["freeze-run", "Freeze Run"], ["reel-rush", "Reel Rush"], ["rocket-soccer", "Rocket Soccer"]];   // NEXT-SHELL-1: the Remix NEXT game list (filled in by build.py from home/games.json)
+<script>window.RNX_GAMES = window.RNX_GAMES || [["hole-munch", "Hole Munch"], ["crowd-rush", "Crowd Rush"], ["card-clash", "Card Clash"], ["hex-stack", "Hex Stack"], ["swarm-siege", "Swarm Siege"], ["turf-grab", "Turf Grab"], ["knife-rush", "Knife Rush"], ["triple-tile", "Triple Tile"], ["boulder-blast", "Boulder Blast"], ["stick-bridge", "Stick Bridge"], ["putt-party", "Putt Party"], ["beat-bounce", "Beat Bounce"], ["flip-runner", "Flip Runner"], ["squad-strike", "Squad Strike"], ["road-rampage", "Road Rampage"], ["last-wall", "Last Wall"], ["merge-army", "Merge Army"], ["castle-clash", "Castle Clash"], ["sniper-ridge", "Sniper Ridge"], ["power-tower", "Power Tower"], ["heli-strike", "Heli Strike"], ["pirate-broadside", "Pirate Broadside"], ["tank-convoy", "Tank Convoy"], ["dragon-rider", "Dragon Rider"], ["crush-rush", "Crush Rush"], ["hero-squad", "Hero Squad"], ["survivor-camp", "Survivor Camp"], ["ninja-slice", "Ninja Slice"], ["arrow-army", "Arrow Army"], ["mech-smash", "Mech Smash"], ["zombie-bus", "Zombie Bus"], ["gold-claw", "Gold Claw"], ["snake-army", "Snake Army"], ["bowl-smash", "Bowl Smash"], ["goal-rush", "Goal Rush"], ["kart-clash", "Kart Clash"], ["whack-a-mon", "Whack-a-Mon"], ["stack-tower", "Stack Tower"], ["bridge-race", "Bridge Race"], ["rope-swing", "Rope Swing"], ["match-battle", "Match Battle"], ["puck-panic", "Puck Panic"], ["ski-escape", "Ski Escape"], ["pinball-smash", "Pinball Smash"], ["lava-climb", "Lava Climb"], ["maze-chomp", "Maze Chomp"], ["space-raiders", "Space Raiders"], ["ball-blitz", "Ball Blitz"], ["frog-hop", "Frog Hop"], ["bomb-maze", "Bomb Maze"], ["jelly-merge", "Jelly Merge"], ["asteroid-blaster", "Asteroid Blaster"], ["centi-panic", "Centi Panic"], ["ball-sort", "Ball Sort"], ["hoop-blast", "Hoop Blast"], ["missile-defense", "Missile Defense"], ["pump-panic", "Pump Panic"], ["moon-lander", "Moon Lander"], ["knight-flap", "Knight Flap"], ["bubble-pop", "Bubble Pop"], ["block-merge", "Block Merge"], ["sumo-smash", "Sumo Smash"], ["color-switch", "Color Switch"], ["artillery-ace", "Artillery Ace"], ["dino-dash", "Dino Dash"], ["baseball-bash", "Baseball Bash"], ["memory-flip", "Memory Flip"], ["piano-dash", "Piano Dash"], ["skate-jam", "Skate Jam"], ["paper-plane", "Paper Plane"], ["block-jam", "Block Jam"], ["stumble-party", "Stumble Party"], ["brawl-arena", "Brawl Arena"], ["shadow-ninja", "Shadow Ninja"], ["doodle-guard", "Doodle Guard"], ["beat-dash", "Beat Dash"], ["hide-seek", "Hide & Seek"], ["obby-tower", "Obby Tower"], ["pizza-rush", "Pizza Rush"], ["ricochet-agent", "Ricochet Agent"], ["pin-rescue", "Pin Rescue"], ["freeze-run", "Freeze Run"], ["reel-rush", "Reel Rush"], ["rocket-soccer", "Rocket Soccer"], ["storm-royale", "Storm Royale"], ["parry-ball", "Parry Ball"], ["glass-smash", "Glass Smash"], ["pool-clash", "Pool Clash"], ["quiver-quest", "Quiver Quest"], ["disaster-dash", "Disaster Dash"]];   // NEXT-SHELL-1: the Remix NEXT game list (filled in by build.py from home/games.json)
 
 /* ===== REMIX NEXT SHELL 1.0 · NEXT-SHELL-1 (built on Remix Arcade shell v1.6) · SHELL-LAYOUT-2 · SHELL-LANDSCAPE-1 · SHELL-GOLD-1 · SHELL-LOGIN-1 · SHELL-CONT-1 — shared menus, saves, ability shop, gold coins, HUD, tutorial, input, fx, settings, beginner assist ===== */
 (function(){
@@ -1460,6 +1461,8 @@ const API = {
   // content: which stage design to use. 0 = tutorial, 3 = boss design (every 10th stage),
   // 1 = basic design, 2 = advanced design (mixed in from level 4, most stages from level 40)
   get content(){ if(run.tutorial) return 0; if(API.boss) return 3; if(P.diff===2) return 2; const L=API.level; if(L<=3) return 1; if(L>=40) return run.stage%4===1?1:2; return run.stage%2?1:2; },
+  // SHELL-AVATAR-1: the avatar the player picked in the STYLE SHOP (emoji). Games draw it as the player's head; else the shell draws it over GAME.youPos().
+  get avatar(){ try{ return (window.NX&&NX.avatar())||'😀'; }catch(e){ return '😀'; } },
   input: Input, fx: FX, sfx: SFX, W: G.w, H: G.h,
   // addScore(points, x, y, quiet): with a position, gold coins can pop out there.
   // quiet = no floating "+10" text (used for pellets / blocks).
@@ -1568,7 +1571,11 @@ function setCounter(label, value, level){
   el.innerHTML=`<span>${label}</span><b>${value}</b>`;
 }
 function updCoins(){ $('#hudCoins').textContent = totalGold().toLocaleString(); }
+/* SHELL-AVATAR-1: draw the chosen avatar as the player's head in games that tell us where the player is (GAME.youPos() -> {x,y,r} in game pixels). */
+function avatarOver(c){ try{ const p=G.youPos(API); if(!p) return; const r=p.r||16; c.save(); c.setTransform(scale*dpr,0,0,scale*dpr,0,0); if(p.a) c.globalAlpha=p.a;
+  c.fillStyle='rgba(255,255,255,.9)'; c.beginPath(); c.arc(p.x,p.y,r*1.12,0,7); c.fill(); c.font=Math.round(r*2)+'px sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(API.avatar,p.x,p.y+r*0.08); c.restore(); }catch(e){} }
 function updHud(){
+  const av=$('#hudAv'); if(av) av.textContent=API.avatar;
   $('#hudScore').textContent = run.score.toLocaleString();
   $('#hudStage').textContent = run.tutorial ? 'TUTORIAL' : run.stage + '/' + G.stages;
   const lv = Math.max(0, run.lives);
@@ -2075,6 +2082,7 @@ function frame(now){
   ctx.save();
   if(shakeA>0){ ctx.translate((Math.random()-.5)*shakeA, (Math.random()-.5)*shakeA); }
   if(state==='menu'||state==='loading'||state==='ending') (G.attract||defaultAttract)(ctx, menuT, API); else G.render(ctx, API);
+  if((state==='play'||state==='paused'||state==='modal'||state==='rot') && G.youPos && !G.drawsAvatar) avatarOver(ctx);
   fxRender(ctx);
   if(state==='play'||state==='paused'||state==='modal'||state==='rot') coinRender(ctx);
   ctx.restore();
