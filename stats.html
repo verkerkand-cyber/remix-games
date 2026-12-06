@@ -31,10 +31,11 @@ button{font:700 14px system-ui,sans-serif;border:1px solid #4fb3ff;background:#4
 <p class="sub"><b>People</b> = different phones/computers that day. <b>Opens</b> = games/pages opened (one per page per tab). South African time. People counting started 11 Nov. <button id="rf">↻ Refresh</button></p>
 <!-- STATS-4: today's app opens per app -->
 <div class="apps">
-  <div class="app a1"><h3>🕹️ REMIX</h3><b id="oRemix">–</b><small>app opens today</small><small id="oRemixG"></small></div>
-  <div class="app a2"><h3>🚀 NEXT</h3><b id="oNext">–</b><small>app opens today</small><small id="oNextG"></small></div>
-  <div class="app a3"><h3>📔 DIGITAL JOURNAL</h3><b id="oDiary">–</b><small>app opens today</small><small>counting started 6 Dec</small></div>
+  <div class="app a1"><h3>🕹️ REMIX</h3><b id="pRemix">–</b><small>people today</small><small id="oRemixG"></small></div>
+  <div class="app a2"><h3>🚀 NEXT</h3><b id="pNext">–</b><small>people today</small><small id="oNextG"></small></div>
+  <div class="app a3"><h3>📔 DIGITAL JOURNAL</h3><b id="pDiary">–</b><small>people today</small><small id="oDiaryG"></small></div>
 </div>
+<p class="sub" style="margin-top:-6px">Each block counts a phone once per day for that app. Someone who plays Remix <i>and</i> NEXT shows in both, so the blocks can add up to more than "People today". Remix &amp; NEXT people per app started 6 Dec ~08:45, so today is a bit low.</p>
 <div class="tiles">
   <div class="tile"><span>People today</span><b id="pToday">–</b></div>
   <div class="tile"><span>📔 Journal people today</span><b id="jToday">–</b></div>
@@ -69,7 +70,7 @@ button{font:700 14px system-ui,sans-serif;border:1px solid #4fb3ff;background:#4
   function draw(rows){
     var now=new Date(), today=sast(now), byDay={}, byPage={}, t7=0, t30=0, cut7=sast(new Date(now.getTime()-6*864e5));
     var oR=0,oRG=0,oN=0,oNG=0,oD=0; rows.forEach(function(r){ if(r.day!==today) return; var v=+r.visits||0; if(r.page==='diary') oD+=v; else if(r.page==='next') oN+=v; else if(r.page.indexOf('next-')===0) oNG+=v; else if(r.page==='home') oR+=v; else oRG+=v; });
-    $('oRemix').textContent=fmt(oR); $('oRemixG').textContent='+ '+fmt(oRG)+' game opens'; $('oNext').textContent=fmt(oN); $('oNextG').textContent='+ '+fmt(oNG)+' game opens'; $('oDiary').textContent=fmt(oD);
+    $('oRemixG').textContent=fmt(oR+oRG)+' opens ('+fmt(oR)+' app, '+fmt(oRG)+' games)'; $('oNextG').textContent=fmt(oN+oNG)+' opens ('+fmt(oN)+' app, '+fmt(oNG)+' games)'; $('oDiaryG').textContent=fmt(oD)+' opens (counting from 6 Dec)';
     rows=rows.filter(function(r){ return r.page!=='diary'; });
     rows.forEach(function(r){ var v=+r.visits||0; byDay[r.day]=(byDay[r.day]||0)+v; byPage[r.page]=(byPage[r.page]||0)+v; t30+=v; if(r.day>=cut7) t7+=v; });
     $('tToday').textContent=fmt(byDay[today]||0); $('t7').textContent=fmt(t7); $('t30').textContent=fmt(t30);
@@ -84,7 +85,8 @@ button{font:700 14px system-ui,sans-serif;border:1px solid #4fb3ff;background:#4
     var days=[]; for(var i=0;i<30;i++){ var d=sast(new Date(now.getTime()-i*864e5)), dt=new Date(d+'T12:00:00Z');
       days.push({k:d,l:(i===0?'Today':dt.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})),tip:d,v:by[d]||0}); }
     bars($('ppl'),days,today); }
-  function drawJournal(rows){ var now=new Date(), today=sast(now), by={}; rows.forEach(function(r){ if(r.app==='diary') by[r.day]=+r.people||0; });
+  function drawJournal(rows){ var now=new Date(), today=sast(now), by={}, tp={remix:0,next:0,diary:0}; rows.forEach(function(r){ if(r.day===today&&tp[r.app]!==undefined) tp[r.app]=+r.people||0; if(r.app==='diary') by[r.day]=+r.people||0; });
+    $('pRemix').textContent=fmt(tp.remix); $('pNext').textContent=fmt(tp.next); $('pDiary').textContent=fmt(tp.diary);
     $('jToday').textContent=fmt(by[today]||0);
     var days=[]; for(var i=0;i<30;i++){ var d=sast(new Date(now.getTime()-i*864e5)), dt=new Date(d+'T12:00:00Z');
       days.push({k:d,l:(i===0?'Today':dt.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})),tip:d,v:by[d]||0}); }
