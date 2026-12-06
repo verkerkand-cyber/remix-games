@@ -645,6 +645,7 @@ const GAME=window.GAME={
   contentIntro:{2:'MOVING PILLARS!'},
   ending:{"0":["#BRIDGE BUILDER","100 pillars crossed."],"1":["#STICK MASTER","Perfect every time."],"2":["#CANYON LEGEND","Impossible gaps, crossed."]},
   abTime(id){ return null; },
+  youPos(){ try{ if(!hero) return null; return {x:hero.x-cam,y:hero.y+(hero.flip?40:-40),r:15}; }catch(e){ return null; } },
   _dbg(){ return {get pil(){return pil;},get cur(){return cur;},get stick(){return stick;},get state(){return state;},get done(){return done;},get lost(){return lost;},get clock(){return clock;},get crossed(){return crossed;},get need(){return need;},press,release}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; why=''; endT=0; stars=0; perfects=0; streak=0; eff={}; guide=0; wings=0; slowN=0; ptr=false; flipLock=false; shake2=0;

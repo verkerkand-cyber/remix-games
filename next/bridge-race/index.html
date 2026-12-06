@@ -634,6 +634,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST RIVALS!'},
   ending:{"0":["#MASTER BUILDER","No bridge too long."],"1":["#BRICK CHAMPION","Fastest builder alive."],"2":["#LEGEND OF THE BRIDGE","They named the bridge after you."]},
   abTime(id){ if(id==='magnet'&&eff.magnet>0) return {left:eff.magnet,total:5}; if(id==='double'&&eff.double>0) return {left:eff.double,total:6}; if(id==='freeze'&&eff.freeze>0) return {left:eff.freeze,total:4}; return null; },
+  youPos(){ try{ if(!me) return null; return {x:me.x,y:me.y-44+Math.sin(me.bob)*3,r:12}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get riv(){return riv;},get bricks(){return bricks;},get loose(){return loose;},get lanes(){return lanes;},get boss(){return boss;},get N(){return N;},get done(){return done;},get lost(){return lost;},steer(x,y){ mouse={x,y,bot:1}; },act(){ return GAME.useAbility('act'); }}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={magnet:0,double:0,freeze:0,dash:0,dcd:0}; dmgT=0; mouse=null; thrown=[]; place=0;

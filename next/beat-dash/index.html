@@ -631,6 +631,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FASTER BEATS!'},
   ending:{"0":["#BEAT MASTER","The music is back!"],"1":["#RHYTHM LEGEND","Every beat perfect."],"2":["#DASH GOD","The Pulse Core is silent."]},
   abTime(id){ if(id==='slow'&&eff.slow>0) return {left:eff.slow,total:4}; return null; },
+  youPos(){ try{ if(!me) return null; return {x:PX,y:me.y-SZ/2,r:SZ*0.36}; }catch(e){ return null; } },
   _dbg(){ return {sim:(ob,x0,taps,until)=>sim(ob,x0,{y:GY,vy:0,ground:true,rot:0,mode:'cube'},taps,until),simT:(ob,x0,taps,until)=>{ const p={y:GY,vy:0,ground:true,rot:0,mode:'cube'}; let x=x0; const out=[]; let ti=0; while(x<until){ const tap=ti<taps.length&&x>=taps[ti]; const r=step(p,1/100,false,tap,ob,x,spd); if(tap&&r.used) ti++; out.push([Math.round(x),Math.round(p.y),r.dead||'']); if(r.dead) break; x+=spd/100; } return out.filter((e,i)=>i%5==0||e[2]); },get me(){return me;},get obs(){return obs;},get wx(){return wx;},get L(){return L;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},get orbs(){return orbs;},setHold:(h)=>{ hold=h; if(h) tapQ=0.12; },PX,GY,CEIL}; },
   _setWx(v){ wx=v; },
   init(a){api=a; t=0; me={y:GY,vy:0,ground:true,rot:0,mode:'cube',dead:0}; obs=[]; L=6000; wx=0; spd=520; parts=[]; eff={shield:0,slow:0}; cps=[]; cpX=0; crashes=0; hold=false; tapQ=0; beat=0; orbs=[]; trail=[]; camShake=0;},

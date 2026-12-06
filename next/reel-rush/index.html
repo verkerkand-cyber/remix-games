@@ -633,6 +633,7 @@ const GAME=window.GAME={
   contentIntro:{2:'SNEAKY BITES!'},
   ending:{"0":["#MASTER ANGLER","The trophy is yours!"],"1":["#FISH WHISPERER","Every fish says hi."],"2":["#LEGEND OF THE DEEP","Mega Mouth is on your wall."]},
   abTime(id){ if(id==='line'&&eff.line>0) return {left:eff.line,total:6}; return null; },
+  youPos(){ try{ return {x:110,y:WL-26-58,r:14}; }catch(e){ return null; } },
   _dbg(){ return {get state(){return state;},get stT(){return stT;},get power(){return power;},get ten(){return ten;},get surge(){return surge;},get dist(){return dist;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},press:()=>press(),release:()=>release(),setHold:(h)=>{ if(h&&!holding) press(); if(!h&&holding) release(); }}; },
   init(a){api=a; t=0; state='aim'; stT=0; power=0; pdir=1; lure={x:0,y:0}; fish=null; ten=0; dist=1; caught=0; goal=3; timer=90; tmax=90; parts=[]; eff={line:0,bait:0}; holding=false; surge=0; snaps=0; kgTot=0; bub=[]; school=[]; landT=0; lastFish=null;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={line:0,bait:0}; dmgT=0; parts=[]; holding=false; surge=0; snaps=0; kgTot=0; caught=0; state='aim'; stT=0; power=0; fish=null; ten=0; landT=0; lastFish=null;

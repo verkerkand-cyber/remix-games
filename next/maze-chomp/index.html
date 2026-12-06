@@ -638,6 +638,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST GHOSTS!'},
   ending:{"0":["#CHOMP CHAMPION","Every dot is yours."],"1":["#GHOST BUSTER","The ghosts run from YOU."],"2":["#MAZE LEGEND","The Ghost King bows down."]},
   abTime(id){ if(id==='freeze'&&eff.freeze>0) return {left:eff.freeze,total:3}; if(id==='power'&&power>0) return {left:power,total:pDur()}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:px(me.x),y:py(me.y),r:TS*0.42*(1+me.big*0.6)*0.85}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get ghosts(){return ghosts;},get boss(){return boss;},get map(){return map;},get dots(){return dots;},get power(){return power;},get done(){return done;},get lost(){return lost;},go(d){ want=d; },walk:(x,y)=>walk(x,y),boost:()=>GAME.useAbility('boost')}; },
   init(a){api=a; map=MAPS[0].map(r=>r.split('')); dots={}; me={x:9,y:7,d:'L',mouth:0,big:0}; ghosts=[]; parts=[]; eff={freeze:0,bcd:0,boost:0}; power=0; dotN=0; dot0=1; t=0;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={freeze:0,bcd:0,boost:0}; dmgT=0; parts=[]; power=0; chain=0; want=null; swipe=null; pRespawn=0;

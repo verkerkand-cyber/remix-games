@@ -633,6 +633,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST ALIENS!'},
   ending:{"0":["#ACE PILOT","Earth is safe."],"1":["#GALAXY HERO","The aliens fear you."],"2":["#LEGEND OF SPACE","No army can stop you."]},
   abTime(id){ if(id==='laser'&&eff.laser>0) return {left:eff.laser,total:3}; if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:5}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:me.x,y:SY,r:10}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get al(){return al;},get eb(){return eb;},get drops(){return drops;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},steer(x){ mouse={x}; },roll(){ return GAME.useAbility('roll'); }}; },
   init(a){api=a; al=[]; bul=[]; eb=[]; drops=[]; parts=[]; me={x:W/2,guns:1,roll:0}; eff={laser:0,shield:0,rapid:0,rcd:0}; t=0; wave=1; waves=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={laser:0,shield:0,rapid:0,rcd:0}; dmgT=0; mouse=null; bul=[]; eb=[]; drops=[]; parts=[]; fireT=0; hitsTaken=0;

@@ -631,6 +631,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FALLING ROCKS!'},
   ending:{"0":["#DINO CHAMP","Fastest dino ever."],"1":["#JURASSIC HERO","Not a single scratch."],"2":["#LEGEND OF THE VOLCANO","The T-Rex King bowed."]},
   abTime(id){ if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:4}; if(id==='magnet'&&eff.magnet>0) return {left:eff.magnet,total:6}; if(id==='slow'&&eff.slow>0) return {left:eff.slow,total:4}; return null; },
+  youPos(){ try{ if(!me) return null; return {x:PX+22,y:me.y-79,r:15}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get obs(){return obs;},get boss(){return boss;},get spd(){return spd;},get done(){return done;},get lost(){return lost;},jump:()=>jump(),duck:(on)=>{ me.duckB=on; }}; },
   init(a){api=a; me={y:GY,vy:0,air:false,dbl:true,duck:0,run:0}; obs=[]; items=[]; parts=[]; eff={shield:0,magnet:0,slow:0}; t=0; dist=0; D=1000; spd=400;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={shield:0,magnet:0,slow:0}; dmgT=0; parts=[]; obs=[]; items=[]; swipe=null; falls=0; eggs=0;

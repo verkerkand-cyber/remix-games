@@ -654,6 +654,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FLYING SAWS!'},
   ending:{"0":["#TUNNEL RUNNER","100 tunnels done."],"1":["#GRAVITY MASTER","Up, down, who cares."],"2":["#FLIP LEGEND","Impossible tunnels, flipped."]},
   abTime(id){ if(eff&&eff[id]>0) return {left:eff[id],total:id==='slow'?4:8}; return null; },
+  youPos(){ try{ if(!p) return null; return {x:p.x-cam,y:p.y,r:14}; }catch(e){ return null; } },
   _dbg(){ return {get p(){return p;},get cols(){return cols;},get saws(){return saws;},get done(){return done;},get lost(){return lost;},get got(){return got;},get totalG(){return totalG;},get len(){return len;},flip,colAt}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; endT=0; stars=0; eff={slow:0,magnet:0}; shield=0; got=0; ckpt=2; lastSp=false; trail=[]; ptrDown=false;

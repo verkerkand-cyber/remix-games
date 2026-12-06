@@ -638,6 +638,7 @@ const GAME=window.GAME={
   contentIntro:{2:'STONE GOLEMS FLY!'},
   ending:{"0":["#DRAGON RIDER","The eggs are safe."],"1":["#SKY LORD","The storm bows to you."],"2":["#LEGEND OF DRAGONS","Impossible skies, burned clear."]},
   abTime(id){ if(id==='inferno'&&eff.inferno>0) return {left:eff.inferno,total:2.5}; if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:4}; return null; },
+  youPos(){ try{ if(!dr) return null; return {x:DX-6,y:dr.y-24,r:13}; }catch(e){ return null; } },
   _dbg(){ return {get dr(){return dr;},get foes(){return foes;},get towers(){return towers;},get eshots(){return eshots;},get items(){return items;},get gate(){return gate;},get boss(){return boss;},get dist(){return dist;},get done(){return done;},get lost(){return lost;},setHold(v){hold=v;}}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; endT=0; stars=0; eff={inferno:0,shield:0}; dmgT=0; inv=0; hold=false; foes=[]; fires=[]; eshots=[]; blasts=[]; dist=0; spawnT=1.5; gate=null; boss=null; trail=[];

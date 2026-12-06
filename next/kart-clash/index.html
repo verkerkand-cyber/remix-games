@@ -635,6 +635,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FASTER MONSTERS!'},
   ending:{"0":["#KART STAR","First across the line."],"1":["#SPEED KING","No monster can catch you."],"2":["#LEGEND OF THE TRACK","Impossible races, won."]},
   abTime(id){ if(id==='turbo'&&eff.turbo>0) return {left:eff.turbo,total:2}; return null; },
+  youPos(){ try{ if(!me) return null; return {x:me.x,y:me.y,r:9}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get ais(){return ais;},get path(){return path;},get boxes(){return boxes;},get place(){return place;},get done(){return done;},get lost(){return lost;},get item(){return item;},steer(a){ dirA=a; drag={bot:1}; },nearest}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; endT=0; stars=0; eff={turbo:0,slowAll:0}; dmgT=0; rockets=[]; blasts=[]; finished=[]; item=null; drag=null; count=2.5;

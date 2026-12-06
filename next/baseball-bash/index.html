@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FASTBALLS!'},
   ending:{"0":["#HOME RUN HERO","Out of the park!"],"1":["#SLUGGER SUPREME","The crowd chants your name."],"2":["#LEGEND OF THE DIAMOND","The Robo Pitcher is scrap."]},
   abTime(){ return null; },
+  youPos(){ try{ return {x:PLATE-60,y:BALLY+10-96,r:17}; }catch(e){ return null; } },
   _dbg(){ return {get ball(){return ball;},get swing(){return swing;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},swingNow:()=>doSwing(),PLATE}; },
   init(a){api=a; ball=null; flyers=[]; parts=[]; eff={big:0,slow:0,fire:0}; t=0; hr=0; need=3; strikes=0; maxS=3; swing=0; pitchT=1; streak=0; msg=null; crowd=0;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={big:0,slow:0,fire:0}; dmgT=0; parts=[]; flyers=[]; ball=null; swing=0; pitchT=1.5; streak=0; msg=null; strikes=0; hr=0; crowd=0;

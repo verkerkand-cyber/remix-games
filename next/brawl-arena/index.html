@@ -635,6 +635,7 @@ const GAME=window.GAME={
   contentIntro:{2:'SMARTER RIVALS!'},
   ending:{"0":["#ARENA CHAMP","Gems for days!"],"1":["#BRAWL STAR","Your team loves you."],"2":["#LEGEND","Mega Bot is scrap."]},
   abTime(id){ if(id==='shield'&&me&&me.shield>0) return {left:me.shield,total:6}; return null; },
+  youPos(){ try{ if(!me||me.dead) return null; return {x:me.x,y:me.y-8,r:R*0.78}; }catch(e){ return null; } },
   _dbg(){ return {get units(){return units;},get me(){return me;},get gems(){return gems;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},teamGems:(tm)=>teamGems(tm),setAuto:(v)=>{auto=v;},get cdown(){return cdown;},get timeL(){return timeL;}}; },
   init(a){api=a; t=0; units=[]; me=unit(200,360,0,HEROES[0],true); bullets=[]; gems=[]; walls=[]; bushes=[]; parts=[]; eff={}; gemT=3; cdown=0; cteam=-1; timeL=0; auto=false; kills=0; layoutArena(0);},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={}; dmgT=0; parts=[]; bullets=[]; gems=[]; gemT=2; cdown=0; cteam=-1; kills=0;

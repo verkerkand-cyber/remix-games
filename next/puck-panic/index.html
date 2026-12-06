@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST ROBOTS!'},
   ending:{"0":["#PUCK MASTER","The robots are beaten."],"1":["#ARCADE CHAMPION","Fastest paddle alive."],"2":["#LEGEND OF THE RINK","Robots fear your SMASH."]},
   abTime(id){ if(id==='multi'&&eff.multi>0) return {left:eff.multi,total:7}; if(id==='big'&&eff.big>0) return {left:eff.big,total:6}; if(id==='freeze'&&eff.freeze>0) return {left:eff.freeze,total:3}; return null; },
+  youPos(){ try{ if(!me) return null; return {x:me.x,y:me.y,r:me.r*0.6}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get ai(){return ai;},get pucks(){return pucks;},get sc(){return sc;},get goal(){return goal;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},steer(x,y){ mouse={x,y}; },smash(){ return GAME.useAbility('smash'); }}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={multi:0,big:0,freeze:0,smash:0,scd:0}; dmgT=0; mouse=null; trail=[]; pause=0; bgoals=0;

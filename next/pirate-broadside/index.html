@@ -639,6 +639,7 @@ const GAME=window.GAME={
   stageIntro:{1:'CANNONS AWAY!',4:'RAFTS RAM YOU!'},bossName:'THE KRAKEN!',
   contentIntro:{2:'HARPIES AND GALLEONS!'},
   ending:{"0":["#SEA CAPTAIN","The seas are safe."],"1":["#CANNON KING","No ship stays afloat."],"2":["#LEGEND OF THE SEVEN SEAS","Impossible fleets, sunk."]},
+  youPos(){ try{ if(!ship) return null; return {x:SX-40,y:SY-58+Math.sin(t*1.6)*3,r:14}; }catch(e){ return null; } },
   _dbg(){ return {get ship(){return ship;},get foes(){return foes;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},get wave(){return wave;},get waves(){return waves;},get reload(){return reload;},fireAng,solve}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; endT=0; stars=0; eff={}; dmgT=0; foes=[]; balls=[]; eballs=[]; barrels=[]; blasts=[]; boss=null; drag=null; reload=0; cannons=a.content===0?1:1; kAng=0.75; kPow=620;

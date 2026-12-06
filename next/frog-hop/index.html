@@ -634,6 +634,7 @@ const GAME=window.GAME={
   contentIntro:{2:'DIVING TURTLES!'},
   ending:{"0":["#FROG HERO","Every frog made it home."],"1":["#HOP MASTER","Traffic can't touch you."],"2":["#LEGEND OF THE POND","The Croc King gave up."]},
   abTime(id){ if(id==='slow'&&eff.slow>0) return {left:eff.slow,total:4}; if(id==='shield'&&eff.shield>0) return {left:1,total:1}; return null; },
+  youPos(){ try{ if(!fr||lost) return null; return {x:fr.x,y:ry(fr.r)-fr.sq*14-2,r:15}; }catch(e){ return null; } },
   _dbg(){ return {get fr(){return fr;},get lanes(){return lanes;},get pads(){return pads;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},hop:(d)=>hop(d),safeAt:(c,r,dt)=>safeAt(c,r,dt)}; },
   init(a){api=a; fr={c:10,r:10,sq:0}; lanes=[]; pads=[]; coins=[]; parts=[]; eff={slow:0,shield:0}; t=0; timeL=1; timeMax=1; filled=0; need=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={slow:0,shield:0}; dmgT=0; parts=[]; sw=null; deaths=0; babies=0;

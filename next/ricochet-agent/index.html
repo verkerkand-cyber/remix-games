@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'BOTS BEHIND COVER!'},
   ending:{"0":["#SUPER AGENT","Mission complete."],"1":["#TRICK SHOT ACE","Every bounce perfect."],"2":["#LEGEND OF THE LASER","The Mega Bot is scrap."]},
   abTime(id){ if(id==='laser'&&eff.laser>0) return {left:eff.laser,total:8}; if(id==='slow'&&eff.slow>0) return {left:eff.slow,total:5}; return null; },
+  youPos(){ try{ if(!agent) return null; return {x:agent.x,y:agent.y-90,r:15}; }catch(e){ return null; } },
   _dbg(){ return {get bots(){return bots;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},get ammo(){return ammo;},get shots(){return shots;},trace:(a)=>trace(a,bounces),fireAt:(a)=>{ aim=a; return fire(); },get agent(){return agent;}}; },
   init(a){api=a; t=0; agent={x:AX,y:500}; walls=[]; bots=[]; drums=[]; shots=[]; ammo=3; aim=0; aiming=false; parts=[]; eff={laser:0,slow:0}; bounces=3; timer=0; used=0; keyCd=0;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={laser:0,slow:0}; dmgT=0; parts=[]; shots=[]; aiming=false; used=0; keyCd=0;

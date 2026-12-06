@@ -633,6 +633,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST ROCKS!'},
   ending:{"0":["#ROCK BUSTER","The station is safe."],"1":["#ASTEROID ACE","Rocks fear your laser."],"2":["#LEGEND OF THE BELT","Even planets run."]},
   abTime(id){ if(id==='spread'&&eff.spread>0) return {left:eff.spread,total:5}; if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:5}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:me.x,y:me.y,r:10}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get rocks(){return rocks;},get eb(){return eb;},get gems(){return gems;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},steer(x,y){ mouse={x,y}; },warp:()=>GAME.useAbility('warp')}; },
   init(a){api=a; me={x:W/2,y:H/2,vx:0,vy:0,a:0,inv:0}; rocks=[]; bul=[]; eb=[]; gems=[]; parts=[]; eff={spread:0,shield:0,wcd:0}; t=0; power=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={spread:0,shield:0,wcd:0}; dmgT=0; mouse=null; bul=[]; eb=[]; gems=[]; parts=[]; fireT=0; hits=0; power=1; act=0;

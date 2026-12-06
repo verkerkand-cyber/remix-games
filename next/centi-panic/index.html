@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST BUGS!'},
   ending:{"0":["#BUG BLASTER","The garden is safe."],"1":["#CENTIPEDE CRUSHER","Not one bug left."],"2":["#LEGEND OF THE GARDEN","The Queen is gone."]},
   abTime(id){ if(id==='rapid'&&eff.rapid>0) return {left:eff.rapid,total:5}; if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:4}; if(id==='spray'&&eff.spray>0) return {left:eff.spray,total:3}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:me.x,y:me.y+3,r:9}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get segs(){return segs;},get spiders(){return spiders;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},steer(x,y){ mouse={x,y}; },burst:()=>GAME.useAbility('burst')}; },
   init(a){api=a; me={x:W/2,y:640,inv:0}; segs=[]; mush={}; shots=[]; spiders=[]; parts=[]; eff={rapid:0,shield:0,spray:0,bcd:0}; t=0; stepI=0.1; total=1; wave=1; waves=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={rapid:0,shield:0,spray:0,bcd:0}; dmgT=0; mouse=null; shots=[]; spiders=[]; parts=[]; fireT=0; stepT=0; act=0; hits=0;

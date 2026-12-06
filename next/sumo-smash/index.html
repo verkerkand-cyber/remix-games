@@ -633,6 +633,7 @@ const GAME=window.GAME={
   contentIntro:{2:'THE RING SHRINKS!'},
   ending:{"0":["#RING CHAMPION","Nobody can move you."],"1":["#MIGHTY MOUNTAIN","The biggest in the land."],"2":["#LEGEND OF THE RING","The King bowed."]},
   abTime(id){ if(id==='grow'&&eff.grow>0) return {left:eff.grow,total:5}; if(id==='anchor'&&eff.anchor>0) return {left:eff.anchor,total:4}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:me.x,y:me.y-me.r*0.12,r:me.r*0.55}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get foes(){return foes;},get boss(){return boss;},get ringR(){return ringR;},get done(){return done;},get lost(){return lost;},steer(x,y){ mouse={x,y}; },dash:()=>GAME.useAbility('dash'),CX,CY}; },
   init(a){api=a; me={x:CX,y:CY,vx:0,vy:0,r:30,face:0}; foes=[]; parts=[]; eff={grow:0,anchor:0,dcd:0}; t=0; ringR=300; total=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={grow:0,anchor:0,dcd:0}; dmgT=0; parts=[]; mouse=null; outs=0; falls=0;

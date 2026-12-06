@@ -634,6 +634,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAKE-OUT TURNS!'},
   ending:{"0":["#FREEZE CHAMP","Statue skills: perfect."],"1":["#PLAYGROUND LEGEND","Nobody freezes like you."],"2":["#ROBOT BEATER","The Mega Watcher shut down."]},
   abTime(id){ if(id==='speed'&&eff.speed>0) return {left:eff.speed,total:4}; return null; },
+  youPos(){ try{ if(!me||me.out) return null; return {x:me.x,y:me.y-46,r:12}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get state(){return state;},get stT(){return stT;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},get starsF(){return starsF;},setHold:(h)=>{holding=h;},FIN}; },
   init(a){api=a; t=0; me={x:START,y:420,v:0,out:false}; bots=[]; state='green'; stT=3; parts=[]; eff={speed:0,shield:0}; timer=60; tmax=60; starsF=[]; holding=false; fin=0; place=0; warn=0;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={speed:0,shield:0}; dmgT=0; parts=[]; holding=false; fin=0; place=0; warn=0;

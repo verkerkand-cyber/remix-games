@@ -634,6 +634,7 @@ const GAME=window.GAME={
   contentIntro:{2:'AIR SHOTS!'},
   ending:{"0":["#ROCKET CHAMP","The cup is yours!"],"1":["#AERIAL ACE","Flip, boost, GOAL!"],"2":["#LEGEND OF THE PITCH","The Mega Truck is scrap metal."]},
   abTime(id){ if(id==='freeze'&&eff.freeze>0) return {left:eff.freeze,total:3}; return null; },
+  youPos(){ try{ if(!me) return null; return {x:me.x,y:me.y-46,r:15}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get ai(){return ai;},get ball(){return ball;},get score(){return score;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},setAuto:(v)=>{auto=v;},get timer(){return timer;}}; },
   init(a){api=a; t=0; me=car(300,0,'#ff8a2a'); ai=car(980,1,'#3d9bff'); ball={x:640,y:300,vx:0,vy:0,spin:0}; parts=[]; eff={freeze:0}; score=[0,0]; goalT=0; timer=120; tmax=120; auto=false; kick=0; need=3; lastTouch=null;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={freeze:0}; dmgT=0; parts=[]; score=[0,0]; goalT=0; kick=1.5;

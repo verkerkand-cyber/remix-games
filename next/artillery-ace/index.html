@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'ARMOURED TANKS!'},
   ending:{"0":["#ARTILLERY ACE","Every shot a bullseye."],"1":["#TANK COMMANDER","The hills are yours."],"2":["#LEGEND OF THE CANNON","The Mega Mech is scrap."]},
   abTime(){ return null; },
+  youPos(){ try{ if(!me) return null; return {x:me.x,y:gy(me.x)-36,r:12}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get foes(){return foes;},get shells(){return shells;},get wind(){return wind;},get boss(){return boss;},get cd(){return cd;},get done(){return done;},get lost(){return lost;},shoot:(vx,vy)=>shoot(vx,vy),gy:(x)=>gy(x),G}; },
   init(a){api=a; ground=[]; for(let x=0;x<=W;x+=STEP) ground.push(560); me={x:140,hp:100,ang:-0.8}; foes=[]; shells=[]; parts=[]; eff={triple:0,mega:0}; t=0; wind=0; cd=0; total=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={triple:0,mega:0}; dmgT=0; shells=[]; parts=[]; drag=null; cd=0; hits=0;

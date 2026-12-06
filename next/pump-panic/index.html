@@ -634,6 +634,7 @@ const GAME=window.GAME={
   contentIntro:{2:'SNEAKY GHOSTS!'},
   ending:{"0":["#PUMP CHAMPION","Pop, pop, pop!"],"1":["#MASTER DIGGER","The garden is safe."],"2":["#LEGEND OF THE DEEP","The Magma Dragon popped."]},
   abTime(id){ if(id==='speed'&&eff.speed>0) return {left:eff.speed,total:5}; if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:4}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:px(me.x),y:py(me.y)-4+Math.sin(me.walk*14)*2,r:13}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get dug(){return dug;},get mons(){return mons;},get rocks(){return rocks;},get fires(){return fires;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},go(d){ want=d; },pump:()=>GAME.useAbility('pump'),COLS,ROWS}; },
   init(a){api=a; dug=[]; for(let y=0;y<ROWS;y++){ dug.push([]); for(let x=0;x<COLS;x++) dug[y].push(y===0); } rocks=[]; me={x:9,y:0,d:'D',md:'D',walk:0}; mons=[]; hose=null; fires=[]; parts=[]; eff={speed:0,shield:0}; t=0; total=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={speed:0,shield:0}; dmgT=0; parts=[]; hose=null; fires=[]; want=null; swipe=null; deaths=0;

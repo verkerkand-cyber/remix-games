@@ -634,6 +634,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST MONSTERS!'},
   ending:{"0":["#BOMB MASTER","Boom goes the maze."],"1":["#BLAST HERO","Monsters run when you arrive."],"2":["#LEGEND OF THE BOOM","The Golem crumbled to dust."]},
   abTime(id){ if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:4}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:px(me.x),y:py(me.y)-12+Math.abs(Math.sin(me.walk*10))*-3,r:14}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get grid(){return grid;},get mons(){return mons;},get bombs(){return bombs;},get flames(){return flames;},get items(){return items;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},go(d){ want=d; },bomb:()=>GAME.useAbility('bomb'),danger:(x,y)=>danger(x,y)}; },
   init(a){api=a; grid=[]; for(let y=0;y<ROWS;y++){ grid.push([]); for(let x=0;x<COLS;x++) grid[y].push(0); } me={x:1,y:1,d:'D',moving:false,bombs:1,range:2,speed:4,walk:0}; mons=[]; bombs=[]; flames=[]; items=[]; parts=[]; eff={shield:0,mega:0}; t=0; kills=0; total=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={shield:0,mega:0}; dmgT=0; parts=[]; bombs=[]; flames=[]; items=[]; swipe=null; want=null; kills=0;

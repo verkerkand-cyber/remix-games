@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'STORM CLOUDS!'},
   ending:{"0":["#SKY PILOT","Paper never flew so far."],"1":["#ACE OF THE SKIES","The wind obeys you."],"2":["#LEGEND OF FLIGHT","The Storm King is calm at last."]},
   abTime(id){ if(id==='slow'&&eff.slow>0) return {left:eff.slow,total:5}; if(id==='magnet'&&eff.magnet>0) return {left:eff.magnet,total:6}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:PX,y:me.y-12,r:11}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get objs(){return objs;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},get spd(){return spd;},get dist(){return dist;},setHold:(h)=>{hold=h;},PX,GY}; },
   init(a){api=a; t=0; me={y:300,vy:0,inv:0,ang:0,gcd:0}; objs=[]; dist=0; goal=1; spd=360; nextX=900; parts=[]; eff={shield:0,slow:0,magnet:0}; crashes=0; rings=0; bgX=0; hold=false; trail=[];},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={shield:0,slow:0,magnet:0}; dmgT=0; parts=[]; crashes=0; rings=0; hold=false; trail=[];

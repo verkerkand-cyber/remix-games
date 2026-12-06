@@ -636,6 +636,7 @@ const GAME=window.GAME={
   contentIntro:{2:'ARMOURED MONSTERS!'},
   ending:{"0":["#MECH PILOT","The city is safe."],"1":["#STEEL TITAN","Nothing gets past you."],"2":["#LEGEND OF STEEL","Impossible hordes, smashed."]},
   abTime(id){ if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:4}; return null; },
+  youPos(){ try{ if(!mech) return null; return {x:MX,y:GY-288+Math.sin(t*3)*3,r:22}; }catch(e){ return null; } },
   _dbg(){ return {get mech(){return mech;},get foes(){return foes;},get got(){return got;},get goal(){return goal;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},get laser(){return laser;},smash,REACH}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; endT=0; stars=0; eff={shield:0}; dmgT=0; foes=[]; blasts=[]; got=0; spawnT=1.5; combo=0; laser=0; keys0={};

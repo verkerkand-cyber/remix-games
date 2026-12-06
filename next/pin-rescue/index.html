@@ -634,6 +634,7 @@ const GAME=window.GAME={
   contentIntro:{2:'MIXING CHAMBERS!'},
   ending:{"0":["#PIN MASTER","Richest hero in the land!"],"1":["#PUZZLE GENIUS","Every pin perfect."],"2":["#LEGEND","The Lava Golem is just a rock now."]},
   abTime(id){ if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:4}; return null; },
+  youPos(){ try{ if(!hero) return null; return {x:AX+hero.c*CS,y:AY+(hero.r+5)*CS-56,r:13}; }catch(e){ return null; } },
   _dbg(){ return {probe:(tanks)=>{ seed=5; layout({tanks,depth:9,hole:14}); goldTotal=0; for(let i=0;i<grid.length;i++) if(grid[i]===GLD) goldTotal++; SNAP=snapshot(); const out={gt:goldTotal,np:pins.length,room:hero.roomTop,r:[]}; perms(pins.map(p=>p.id)).forEach(o=>{ const t0=Date.now(); const g=simOrder(o,500); out.r.push([o.join(''),g,Date.now()-t0, goldIn(), looseLava()]); }); load(SNAP); return out; },get pins(){return pins;},get sol(){return sol;},get done(){return done;},get lost(){return lost;},get boss(){return boss;},get settled(){return settleT>0.6;},pull:(i)=>pull(pins[i]),gold:()=>goldIn(),get need(){return need;}}; },
   init(a){api=a; t=0; grid=new Uint8Array(GC*GR); pinG=new Int8Array(GC*GR).fill(-1); pins=[]; hero={c:45,r:62}; parts=[]; eff={shield:0,hint:0}; goldTotal=1; need=1; settleT=0; sol=[]; pulls=[]; seed=1; steam=[]; tick=0;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={shield:0,hint:0}; dmgT=0; parts=[]; steam=[]; pulls=[]; settleT=0; tick=0;

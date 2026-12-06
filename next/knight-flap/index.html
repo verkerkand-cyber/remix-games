@@ -633,6 +633,7 @@ const GAME=window.GAME={
   contentIntro:{2:'SHADOW KNIGHTS!'},
   ending:{"0":["#SKY KNIGHT","The castle is safe."],"1":["#JOUST CHAMPION","Nobody beats your lance."],"2":["#LEGEND OF THE SKY","The Dragon flew away."]},
   abTime(id){ if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:4}; if(id==='slow'&&eff.slow>0) return {left:eff.slow,total:5}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:me.x,y:me.y-40,r:11}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get foes(){return foes;},get eggs(){return eggs;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},steer(x){ me.bx=x; },flap:()=>flap()}; },
   init(a){api=a; me={x:190,y:520,vx:0,vy:0,face:1,wing:0}; foes=[]; eggs=[]; parts=[]; eff={shield:0,slow:0,dash:0}; t=0; wave=1; waves=1;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={shield:0,slow:0,dash:0}; dmgT=0; parts=[]; eggs=[]; foes=[]; falls=0;

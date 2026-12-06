@@ -635,6 +635,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAKE DOORS & CONVEYORS!'},
   ending:{"0":["#PARTY CHAMP","The crown is yours!"],"1":["#STUMBLE STAR","Nobody stumbles like you."],"2":["#LEGEND BEAN","King Bean bows down."]},
   abTime(id){ if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:6}; if(id==='ghost'&&eff.ghost>0) return {left:eff.ghost,total:5}; return null; },
+  youPos(){ try{ if(!me||me.fall>0) return null; return {x:me.x-cam,y:me.y-me.z-R*0.55,r:15}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get bots(){return bots;},get secs(){return secs;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},get L(){return L;},get qual(){return qual;},get finished(){return finished;},get crowns(){return crowns;},jump:()=>jump(me),sweepHit:(b)=>sweepNear(b),TOP,BOT,MID}; },
   init(a){api=a; t=0; me=bean(100,MID,'#ff4a6a','YOU',false); bots=[]; secs=[]; L=4000; cam=0; parts=[]; eff={shield:0,ghost:0}; qual=8; finished=0; place=0; crowns=[]; startT=0; spec=0;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={shield:0,ghost:0}; dmgT=0; parts=[]; finished=0; place=0; crowns=[]; startT=3; spec=0;

@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST AVALANCHE!'},
   ending:{"0":["#SNOW CHAMPION","The mountain is yours."],"1":["#AVALANCHE RIDER","Nothing can catch you."],"2":["#LEGEND OF THE SLOPES","Even the yeti waves goodbye."]},
   abTime(id){ if(id==='turbo'&&eff.turbo>0) return {left:eff.turbo,total:3}; if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:5}; if(id==='slow'&&eff.slow>0) return {left:eff.slow,total:3}; return null; },
+  youPos(){ try{ if(!me||lost) return null; const s=1+me.z/400; return {x:me.x,y:PY-me.z*0.6-38*s,r:12*s}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get obs(){return obs;},get balls(){return balls;},get boss(){return boss;},get gap(){return gap;},get orbs(){return orbs;},get D(){return D;},get dist(){return dist;},get done(){return done;},get lost(){return lost;},steer(x){ mouse={x,y:PY}; },jump(){ return GAME.useAbility('jump'); }}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={turbo:0,shield:0,slow:0,jcd:0}; dmgT=0; mouse=null; parts=[]; crashes=0; balls=[]; orbs=0;

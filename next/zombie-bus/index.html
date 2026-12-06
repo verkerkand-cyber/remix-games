@@ -635,6 +635,7 @@ const GAME=window.GAME={
   contentIntro:{2:'BIGGER HORDES!'},
   ending:{"0":["#BUS DRIVER","Everyone got home."],"1":["#ZOMBIE HUNTER","No horde can stop the bus."],"2":["#LEGEND DRIVER","Impossible roads, survived."]},
   abTime(id){ if(id==='ram'&&eff.ram>0) return {left:eff.ram,total:4}; return null; },
+  youPos(){ try{ if(!bus) return null; return {x:BX+70,y:bus.y-47,r:12}; }catch(e){ return null; } },
   _dbg(){ return {get bus(){return bus;},get objs(){return objs;},get crew(){return crew;},get dist(){return dist;},get fort(){return fort;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},lane(d){ move(d); }}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; endT=0; stars=0; eff={ram:0}; dmgT=0; blasts=[]; dist=0; fort=null; boss=null; keys0={}; swipe=null;

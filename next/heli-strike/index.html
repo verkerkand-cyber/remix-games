@@ -638,6 +638,7 @@ const GAME=window.GAME={
   contentIntro:{2:'DRONE SWARMS!'},
   ending:{"0":["#ACE PILOT","The hills are free."],"1":["#SKY HUNTER","No monster is safe."],"2":["#LEGEND OF THE SKIES","Impossible skies, conquered."]},
   abTime(id){ if(id==='flare'&&inv>0) return {left:inv,total:3}; return null; },
+  youPos(){ try{ if(!heli||lost) return null; return {x:heli.x+26,y:heli.y-6,r:12}; }catch(e){ return null; } },
   _dbg(){ return {get heli(){return heli;},get foes(){return foes;},get eshots(){return eshots;},get items(){return items;},get done(){return done;},get lost(){return lost;},get nest(){return nest;},get boss(){return boss;},get dist(){return dist;},setDrag(v){drag=v;}}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; endT=0; stars=0; eff={}; dmgT=0; inv=0; drag=null; foes=[]; shots=[]; eshots=[]; items=[]; blasts=[]; dist=0; spawnT=1.5;

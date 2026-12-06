@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'SPACE WIND!'},
   ending:{"0":["#ACE PILOT","Every landing perfect."],"1":["#MOON BASE HERO","Supplies delivered."],"2":["#LEGEND OF SPACE","The Moon Worm is beaten."]},
   abTime(id){ if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:5}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:me.x,y:me.y-4,r:10}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get pads(){return pads;},get cur(){return cur;},get ter(){return ter;},get fuel(){return fuel;},get mets(){return mets;},get boss(){return boss;},get wind(){return wind;},get done(){return done;},get lost(){return lost;},set(ctl){ me.bot=ctl; },bomb:()=>GAME.useAbility('bomb'),gy:(x)=>groundY(x),G}; },
   init(a){api=a; me={x:200,y:120,vx:0,vy:0,a:0,thr:0}; ter=[]; pads=[]; cur=0; mets=[]; bombs=[]; parts=[]; eff={shield:0,bcd:0}; t=0; fuel=100; fuelMax=100; wind=0;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={shield:0,bcd:0}; dmgT=0; mets=[]; bombs=[]; parts=[]; crashes=0;

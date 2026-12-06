@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST BIRDS!'},
   ending:{"0":["#SWING MASTER","Lava? What lava?"],"1":["#SKY HERO","You fly like a bird."],"2":["#LEGEND OF THE ROPE","No gap too wide."]},
   abTime(id){ if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:5}; if(id==='save'&&eff.save>0) return {left:eff.save,total:6}; return null; },
+  youPos(){ try{ if(!p) return null; return {x:p.x-camX,y:p.y-26,r:12}; }catch(e){ return null; } },
   _dbg(){ return {get p(){return p;},get rings(){return rings;},get birds(){return birds;},get shots(){return shots;},get boss(){return boss;},get D(){return D;},get done(){return done;},get lost(){return lost;},rope(){ return toggle(); }}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={shield:0,save:0}; dmgT=0; combo=0; gemN=0;

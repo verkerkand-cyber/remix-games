@@ -633,6 +633,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FASTER SEEKERS!'},
   ending:{"0":["#HIDE MASTER","Nobody ever found you."],"1":["#SUPER SEEKER","No one can hide from you."],"2":["#LEGEND OF THE GAME","Even the Giant gave up."]},
   abTime(id){ for(const k of ['freeze','radar','disguise']) if(id===k&&eff[k]>0) return {left:eff[k],total:k==='disguise'?5:3}; return null; },
+  youPos(){ try{ if(!me||eff.disguise>0) return null; return {x:me.x,y:me.y,r:13}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get npcs(){return npcs;},get seeker(){return seeker;},get mode(){return mode;},get boss(){return boss;},get buttons(){return buttons;},get done(){return done;},get lost(){return lost;},get timer(){return timer;},sees:(s,x,y)=>inCone(s,x,y),free:(c,r)=>free(c,r),bfs:(a,b,c,d)=>bfs(a,b,c,d),CS,OX,OY,GW,GH}; },
   init(a){api=a; t=0; grid=[]; for(let r=0;r<GH;r++) grid.push(new Array(GW).fill(0)); me={x:cx(1),y:cy(1),vx:0,vy:0,face:0,dash:0,dcd:0}; npcs=[]; seeker=null; mode='hide'; timer=30; tmax=30; parts=[]; eff={freeze:0,radar:0,disguise:0}; buttons=[]; tagged=0; seenT=0; furn=[];},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={freeze:0,radar:0,disguise:0}; dmgT=0; parts=[]; tagged=0; seenT=0; buttons=[];

@@ -633,6 +633,7 @@ const GAME=window.GAME={
   contentIntro:{2:'IMPATIENT CUSTOMERS!'},
   ending:{"0":["#PIZZA BOSS","The whole town loves your pizza."],"1":["#PIZZA EMPIRE","Shops in every street!"],"2":["#LEGEND CHEF","Even the Critic gave 5 stars."]},
   abTime(id){ if(id==='rush'&&eff.rush>0) return {left:eff.rush,total:6}; if(id==='happy'&&eff.happy>0) return {left:eff.happy,total:6}; return null; },
+  youPos(){ try{ if(!me) return null; return {x:me.x,y:me.y-30,r:14}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get ovens(){return ovens;},get counter(){return counter;},get custs(){return custs;},get cash(){return cash;},get pads(){return pads;},get boss(){return boss;},get done(){return done;},get lost(){return lost;},get money(){return money;},get goal(){return goal;},get cap(){return cap;}}; },
   init(a){api=a; t=0; me={x:400,y:400,carry:0,gold:0,face:1,sp:0,scd:0}; ovens=[]; counter={x:900,y:300,stack:0,gold:0}; custs=[]; cash=[]; pads=[]; helpers=[]; parts=[]; eff={rush:0,happy:0}; money=0; goal=100; timer=90; tmax=90; cap=4; spawnT=1; angry=0; earned=0; floaters=[];},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={rush:0,happy:0}; dmgT=0; parts=[]; custs=[]; cash=[]; helpers=[]; money=0; earned=0; angry=0; spawnT=1.5; cap=4; floaters=[];

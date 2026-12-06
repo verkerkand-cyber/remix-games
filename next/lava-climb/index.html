@@ -632,6 +632,7 @@ const GAME=window.GAME={
   contentIntro:{2:'FAST LAVA!'},
   ending:{"0":["#VOLCANO ESCAPER","The lava never caught you."],"1":["#SKY JUMPER","Higher than the clouds."],"2":["#LEGEND OF THE PEAK","You beat the volcano."]},
   abTime(id){ if(id==='rocket'&&eff.rocket>0) return {left:eff.rocket,total:2}; if(id==='cool'&&eff.cool>0) return {left:eff.cool,total:4}; if(id==='shield'&&eff.shield>0) return {left:eff.shield,total:6}; return null; },
+  youPos(){ try{ if(!me||lost) return null; return {x:me.x,y:me.y-8-camY,r:16}; }catch(e){ return null; } },
   _dbg(){ return {get me(){return me;},get plats(){return plats;},get mons(){return mons;},get shots(){return shots;},get boss(){return boss;},get lava(){return lava;},get goal(){return goal;},get done(){return done;},get lost(){return lost;},steer(x){ mouse={x,y:0}; },dbl(){ return GAME.useAbility('dbl'); }}; },
   init(a){api=a;},
   startStage(n,a){ api=a; t=0; done=false; lost=false; lostT=0; endT=0; stars=0; eff={rocket:0,cool:0,shield:0}; dmgT=0; mouse=null; parts=[]; shots=[]; coinN=0;
