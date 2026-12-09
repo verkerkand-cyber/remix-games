@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05030f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="build" content="BUILD-DK-1.0 · 2026-11-20">
+<meta name="build" content="BUILD-DK-1.1 · 2026-12-09">
 <title>Drift King</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
@@ -544,7 +544,7 @@ function place(){ const p=pts[0],q=pts[3]; car={x:p[0],y:p[1],h:Math.atan2(q[1]-
 function bank(){ if(drift>5){ const p=Math.round(drift*mult); api.addScore(p,W/2,H/2-80); api.event('drift'); if(mult>1) api.fx.text(W/2,H/2-120,'x'+mult+' CHAIN!','#ffd23f',24); gapT=1.4; } drift=0; }
 const GAME=window.GAME={
   id:'drift-king',title:'Drift King',titleHTML:'DRIFT<br>KING',tagline:'100 STAGES · BEGINNER · HARD · EXPERT',
-  build:'BUILD-DK-1.0 · 2026-11-20',theme:{a:'#ff3bd4',b:'#3dffd8',bg:'#14101c'},
+  build:'BUILD-DK-1.1 · 2026-12-09',theme:{a:'#ff3bd4',b:'#3dffd8',bg:'#14101c'},
   landscape:true,w:W,h:H,stages:100,lives:3,livesIcon:'🏎️',joystick:true,coinPts:60,
   abilities:[
     {id:'drift',icon:'🌀',name:'DRIFT',cd:0,key:'Space',keyLabel:'SPC',desc:'FREE — HOLD to slide the car sideways round corners. Slides score points.'},
@@ -575,12 +575,15 @@ const GAME=window.GAME={
     const vmax=(on?(easy()?400:api.dv([440,490,520],540)):190)*(nitroT>0?1.3:1);
     vf+=(vf<vmax?(on?380:260):-500)*dt; if(vf>vmax+40) vf-=600*dt;
     const grip=slick?0.8:hold?(easy()?2.4:1.7):9; vl*=Math.exp(-grip*dt);
-    const sr=(hold?3.3:2.6)*Math.min(1,Math.abs(vf)/160); car.h+=steer*sr*dt;
     if(!on){ vf*=Math.pow(0.4,dt); }
-    car.vx=Math.cos(car.h)*vf-Math.sin(car.h)*vl; car.vy=Math.sin(car.h)*vf+Math.cos(car.h)*vl; car.x+=car.vx*dt; car.y+=car.vy*dt;
+    /* DK-DRIFT-FIX-1: rebuild the velocity in the OLD heading, THEN turn the nose. The old code turned the nose first and
+       rebuilt the velocity along the new nose, so the car never slid sideways (no drift points, skids or chains). */
+    car.vx=fx*vf-fy*vl; car.vy=fy*vf+fx*vl;
+    const sr=(hold?3.6:2.6)*Math.min(1,Math.abs(vf)/160); car.h+=steer*sr*dt;
+    car.x+=car.vx*dt; car.y+=car.vy*dt;
     const slip=Math.abs(Math.atan2(vl,Math.max(1,vf)));
     if(dist>TW/2+160){ const p=pts[idx], a=Math.atan2(p[1]-car.y,p[0]-car.x); car.x+=Math.cos(a)*200*dt; car.y+=Math.sin(a)*200*dt; }
-    if(slip>0.22&&Math.hypot(car.vx,car.vy)>180&&on){ if(drift===0){ if(gapT>0) mult=Math.min(8,mult+1); else mult=1; } drift+=Math.hypot(car.vx,car.vy)*slip*dt*0.12*(1+api.dk*0.4);
+    if(slip>0.22&&Math.hypot(car.vx,car.vy)>180&&on){ if(drift===0){ if(gapT>0) mult=Math.min(8,mult+1); else mult=1; } drift+=Math.hypot(car.vx,car.vy)*slip*dt*0.3*(1+api.dk*0.4);
       if((t*30|0)%2===0){ skid.push([car.x-Math.cos(car.h)*14-Math.sin(car.h)*9,car.y-Math.sin(car.h)*14+Math.cos(car.h)*9],[car.x-Math.cos(car.h)*14+Math.sin(car.h)*9,car.y-Math.sin(car.h)*14-Math.cos(car.h)*9]); if(skid.length>600) skid.splice(0,2); } }
     else if(drift>0){ if(!on){ api.toast('OFF TRACK — DRIFT LOST'); drift=0; mult=1; api.sfx.bump(); } else bank(); }
     if(!on&&drift>0){ api.toast('OFF TRACK — DRIFT LOST'); drift=0; mult=1; api.sfx.bump(); }
